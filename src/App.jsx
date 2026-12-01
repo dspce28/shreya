@@ -122,12 +122,11 @@ function Works() {
             </button>
           ))}
         </FadeUp>
-        <motion.div layout className="works">
-          <AnimatePresence mode="popLayout">
+        <div className="works">
+          <AnimatePresence mode="popLayout" initial={false}>
             {list.map(p => (
               <motion.div
                 key={p.t}
-                layout
                 className={'work-wrap' + (p.big ? ' big' : '')}
                 initial={{ opacity: 0, y: 40, scale: 0.97 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -147,14 +146,14 @@ function Works() {
                     <div className="cat">{p.s}</div>
                     <h3>{p.t}</h3>
                     <p>{p.d}</p>
-                    <ul>{p.b.map(x => <li key={x}>{x}</li>)}</ul>
+                    {!p.live && p.b.length > 2 && <ul>{p.b.slice(0, 2).map(x => <li key={x}>{x}</li>)}</ul>}
                     <div className="chips">{p.c.map(x => <span key={x}>{x}</span>)}</div>
                   </div>
                 </Tilt>
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

@@ -48,7 +48,12 @@ const avatarFrag = /* glsl */ `
     float rim = smoothstep(0.25, 0.0, vDepth) * 0.12;
 
     vec3 col = c.rgb + glow * (line * 0.9 + grid * 0.25) + vec3(0.6, 0.7, 1.0) * rim;
+    // gentle exposure lift + soft frontal key light so the portrait reads bright on the dark page
+    float key = exp(-pow((vUv.x - 0.45) * 2.2, 2.0) - pow((vUv.y - 0.75) * 2.0, 2.0));
+    col = col * 1.08 + vec3(1.0, 0.95, 0.9) * key * 0.06;
     gl_FragColor = vec4(col, c.a);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
   }
 `
 
