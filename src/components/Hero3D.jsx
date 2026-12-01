@@ -16,7 +16,7 @@ const avatarVert = /* glsl */ `
     vUv = uv;
     vec3 p = position;
     float cx = (uv.x - 0.5);
-    float head = exp(-((cx * cx) * 18.0 + pow(uv.y - 0.68, 2.0) * 14.0));
+    float head = exp(-((cx * cx) * 18.0 + pow(uv.y - 0.77, 2.0) * 14.0));
     float torso = exp(-(cx * cx) * 5.0) * smoothstep(0.0, 0.55, 1.0 - uv.y);
     float depth = head * 0.55 + torso * 0.45;
     p.z += depth;
@@ -53,19 +53,19 @@ const avatarFrag = /* glsl */ `
 `
 
 function Avatar({ pointer }) {
-  const tex = useLoader(THREE.TextureLoader, '/avatar.webp')
+  const tex = useLoader(THREE.TextureLoader, '/avatar-saree.webp')
   tex.colorSpace = THREE.SRGBColorSpace
   tex.anisotropy = 8
   const mesh = useRef()
   const { viewport } = useThree()
   const uniforms = useMemo(() => ({ uTex: { value: tex }, uReveal: { value: 0 }, uTime: { value: 0 } }), [tex])
 
-  const aspect = 721 / 768
+  const aspect = tex.image.width / tex.image.height
   const narrow = viewport.width / viewport.height < 0.8
-  const h = narrow ? viewport.height * 0.6 : Math.min(viewport.height * 0.86, (viewport.width * 0.9) / aspect)
+  const h = narrow ? viewport.height * 0.66 : Math.min(viewport.height * 0.94, (viewport.width * 0.9) / aspect)
   const w = h * aspect
   // desktop: anchored to the bottom edge; phones: raised into the upper half, above the headline
-  const y = narrow ? viewport.height / 2 - h / 2 - viewport.height * 0.1 : -viewport.height / 2 + h / 2
+  const y = narrow ? viewport.height / 2 - h / 2 - viewport.height * 0.08 : -viewport.height / 2 + h / 2
 
   useFrame((state, dt) => {
     const u = uniforms
