@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import Lenis from 'lenis'
 import { PROJECTS, XP, SKILLS, FILTERS, MARQUEE } from './data.js'
+import { Featured, Gallery } from './components/Showcase.jsx'
 import { RevealText, FadeUp, Magnetic, Tilt, CountUp, Cursor, Preloader, ease } from './components/Motion.jsx'
 
 const Hero3D = lazy(() => import('./components/Hero3D.jsx'))
@@ -70,6 +71,10 @@ function About() {
             {['Fifteen years across', { t: 'academia, enterprise IT and business development', em: true }, '— now building AI products for', { t: 'lawyers, hospitals, retailers, creators', em: true }, 'and marketers.']}
           </RevealText>
           <FadeUp className="about-side" delay={0.2}>
+            <Tilt className="about-portrait" max={8}>
+              <img src="/avatar.webp" alt="Shreya Patel" loading="lazy" />
+              <div className="ap-tag"><i className="dot" />Available for AI projects</div>
+            </Tilt>
             <p>I'm an AI developer and IBM-certified prompt engineer. I design, prompt and ship working AI applications end to end — from the first conversation with a client to a deployed product they use every day.</p>
             <p>Before building, I spent years selling and delivering cybersecurity, cloud, data-platform and digital-transformation programs for enterprise and government clients across India, the UAE, the US and the UK — and teaching computer science to over a thousand students. That mix is why my tools are built around how people actually work.</p>
             <p>M.E. Computer Engineering (IT &amp; Network Security) · B.E. Computer Engineering · English, Hindi, Gujarati.</p>
@@ -104,7 +109,7 @@ function Works() {
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <FadeUp className="eyebrow">( 02 ) — Selected works</FadeUp>
+            <FadeUp className="eyebrow">( 03 ) — All work</FadeUp>
             <RevealText>{['Things I’ve', { t: 'built & shipped', em: true }]}</RevealText>
           </div>
           <FadeUp as="p" delay={0.2}>AI SaaS products, client prototypes, marketing automations and production websites — each one built around a specific workflow and a specific user.</FadeUp>
@@ -131,12 +136,11 @@ function Works() {
                 transition={{ duration: 0.7, ease }}
               >
                 <Tilt className="work" max={5}>
-                  <div className="thumb" style={{ background: `linear-gradient(135deg,${p.g[0]},${p.g[1]})` }}>
+                  <div className="thumb">
+                    <img src={p.img} alt={p.t} loading="lazy" />
                     {p.f.includes('new') && <span className="tag-new">New</span>}
-                    <div className="mock">
-                      <div className="bar"><i /><i /><i /></div>
-                      <div><small>{p.c[0]}</small><h5>{String(p.i + 1).padStart(2, '0')}</h5></div>
-                    </div>
+                    {p.live && <span className="tag-live"><i />Live</span>}
+                    <span className="thumb-num">{String(p.i + 1).padStart(2, '0')}</span>
                     <div className="shine" />
                   </div>
                   <div className="body">
@@ -162,7 +166,7 @@ function Experience() {
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <FadeUp className="eyebrow">( 03 ) — Experience</FadeUp>
+            <FadeUp className="eyebrow">( 04 ) — Experience</FadeUp>
             <RevealText>{['Fifteen years,', { t: 'three worlds', em: true }]}</RevealText>
           </div>
           <FadeUp as="p" delay={0.2}>Academia, enterprise IT and AI product building — each one sharpened the next.</FadeUp>
@@ -187,7 +191,7 @@ function Skills() {
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <FadeUp className="eyebrow">( 04 ) — Capabilities</FadeUp>
+            <FadeUp className="eyebrow">( 05 ) — Capabilities</FadeUp>
             <RevealText>{['The', { t: 'toolkit', em: true }]}</RevealText>
           </div>
         </div>
@@ -212,7 +216,7 @@ function Recognition() {
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <FadeUp className="eyebrow">( 05 ) — Recognition</FadeUp>
+            <FadeUp className="eyebrow">( 06 ) — Recognition</FadeUp>
             <RevealText>{['Certifications', { t: '& talks', em: true }]}</RevealText>
           </div>
         </div>
@@ -246,7 +250,7 @@ function Contact() {
   return (
     <section className="contact" id="contact">
       <div className="wrap">
-        <FadeUp className="eyebrow">( 06 ) — Contact</FadeUp>
+        <FadeUp className="eyebrow">( 07 ) — Contact</FadeUp>
         <RevealText>{['Let’s build', 'something', { t: 'useful.', em: true }]}</RevealText>
         <FadeUp><a className="mail" href={'mailto:' + EMAIL}>{EMAIL}</a></FadeUp>
         <FadeUp delay={0.2} className="cta-row center">
@@ -279,6 +283,8 @@ export default function App() {
         <Hero ready={ready} />
         <About />
         <Marquee />
+        <Featured />
+        <Gallery />
         <Works />
         <Experience />
         <Skills />

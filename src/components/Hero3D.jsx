@@ -87,32 +87,37 @@ function Avatar({ pointer }) {
 /* ---------------------------------------------------------------
    Ring of project "screens" orbiting behind the avatar.
 ---------------------------------------------------------------- */
-function makeCardTexture(p, i) {
+function loadImg(src) {
+  return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src })
+}
+
+async function makeCardTexture(p) {
+  const W = 640, H = 400
   const c = document.createElement('canvas')
-  c.width = 640; c.height = 380
+  c.width = W; c.height = H
   const g = c.getContext('2d')
-  const grad = g.createLinearGradient(0, 0, 640, 380)
-  grad.addColorStop(0, p.g[0]); grad.addColorStop(1, p.g[1])
-  g.fillStyle = grad
-  g.beginPath(); g.roundRect(0, 0, 640, 380, 26); g.fill()
-  g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 3; g.stroke()
-  g.fillStyle = 'rgba(255,255,255,.45)'
-  ;[0, 1, 2].forEach(k => { g.beginPath(); g.arc(34 + k * 22, 34, 7, 0, Math.PI * 2); g.fill() })
-  g.fillStyle = 'rgba(255,255,255,.7)'
-  g.font = '500 19px "JetBrains Mono", monospace'
-  g.fillText(p.s.toUpperCase(), 34, 205)
+  g.save(); g.beginPath(); g.roundRect(0, 0, W, H, 22); g.clip()
+  const img = await loadImg(p.img)
+  if (img) {
+    const s = Math.max(W / img.width, H / img.height)
+    const iw = img.width * s, ih = img.height * s
+    g.drawImage(img, (W - iw) / 2, p.live ? 0 : (H - ih) / 2, iw, ih)
+  } else {
+    const grad = g.createLinearGradient(0, 0, W, H)
+    grad.addColorStop(0, p.g[0]); grad.addColorStop(1, p.g[1]); g.fillStyle = grad; g.fillRect(0, 0, W, H)
+  }
+  const shade = g.createLinearGradient(0, H * 0.35, 0, H)
+  shade.addColorStop(0, 'rgba(5,6,10,0)'); shade.addColorStop(1, 'rgba(5,6,10,.92)')
+  g.fillStyle = shade; g.fillRect(0, 0, W, H)
+  g.fillStyle = 'rgba(215,180,106,.95)'
+  g.font = '500 17px "JetBrains Mono", monospace'
+  g.fillText(p.s.toUpperCase(), 28, H - 78)
   g.fillStyle = '#fff'
-  g.font = '64px "Instrument Serif", Georgia, serif'
-  const words = p.t.split(' '); let line = '', y = 268
-  words.forEach(wd => {
-    const t = line ? line + ' ' + wd : wd
-    if (g.measureText(t).width > 560) { g.fillText(line, 34, y); line = wd; y += 60 } else line = t
-  })
-  g.fillText(line, 34, y)
-  g.fillStyle = 'rgba(255,255,255,.12)'
-  for (let k = 0; k < 4; k++) g.fillRect(34 + k * 146, 330, 130, 22)
-  g.fillStyle = 'rgba(255,255,255,.5)'; g.font = '500 18px "JetBrains Mono", monospace'
-  g.fillText(String(i + 1).padStart(2, '0'), 580, 42)
+  g.font = '50px "Instrument Serif", Georgia, serif'
+  g.fillText(p.t, 28, H - 30)
+  g.restore()
+  g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 3
+  g.beginPath(); g.roundRect(1.5, 1.5, W - 3, H - 3, 22); g.stroke()
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   t.anisotropy = 8
@@ -122,12 +127,16 @@ function makeCardTexture(p, i) {
 function Ring({ fontsReady }) {
   const group = useRef()
   const { viewport } = useThree()
-  const items = PROJECTS.slice(0, 14)
-  const textures = useMemo(() => (fontsReady ? items.map(makeCardTexture) : []), [fontsReady])
+  const items = PROJECTS.slice(0, 16)
+  const [textures, setTextures] = useState([])
+  useEffect(() => {
+    if (fontsReady) Promise.all(items.map(makeCardTexture)).then(setTextures)
+  }, [fontsReady])
   const R = Math.max(4.2, viewport.width * 0.62)
   const tmp = useMemo(() => new THREE.Vector3(), [])
 
   useFrame((_, dt) => {
+    if (!group.current) return
     group.current.rotation.y -= dt * 0.08
     group.current.children.forEach(m => {
       m.getWorldPosition(tmp)
@@ -146,7 +155,7 @@ function Ring({ fontsReady }) {
           const a = (i / textures.length) * Math.PI * 2
           return (
             <mesh key={i} position={[Math.sin(a) * R, 0, Math.cos(a) * R]} rotation={[0, a + Math.PI, 0]}>
-              <planeGeometry args={[1.6, 0.95]} />
+              <planeGeometry args={[1.7, 1.06]} />
               <meshBasicMaterial map={t} transparent toneMapped={false} />
             </mesh>
           )
