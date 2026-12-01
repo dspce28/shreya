@@ -1,6 +1,15 @@
 # Shreya Patel — Portfolio
 
-Single-file dark portfolio. Open `index.html` in a browser.
+React + Vite + Three.js (react-three-fiber) + Framer Motion + Lenis.
 
-- Add a background-removed portrait at `assets/portrait.png` (about 1200px tall, transparent PNG). It replaces the SP monogram in the hero automatically.
-- Projects, experience and skills are plain arrays (`PROJECTS`, `XP`, `SKILLS`) near the bottom of `index.html`.
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build into dist/
+```
+
+- `src/data.js` — all projects, experience and skills. Edit here to update the site.
+- `src/components/Hero3D.jsx` — WebGL hero: 3D avatar with scan-in shader and mouse parallax, orbiting ring of project cards, particles.
+- `src/components/Motion.jsx` — preloader, word reveals, magnetic buttons, tilt cards, custom cursor, count-up.
+- `public/avatar.webp` — the AI-generated 3D portrait (transparent background).
+- `legacy-static.html` — the earlier single-file version.
