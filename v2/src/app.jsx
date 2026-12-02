@@ -2,6 +2,7 @@ import { useContext, useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useSpring, useTransform, useMotionValue } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, Menu, Play, X, Pause, Sparkles, MapPin } from 'lucide-react'
 import { EASE, MotionContext, useMotionOn, useMotionState } from './shared.js'
+import { WorkSection } from './work.jsx'
 
 /* ------------------------------------------------------------------ */
 /* Owner data used by the core sections. Facts only — nothing invented. */
@@ -56,9 +57,9 @@ export function Reveal({ as = 'div', delay = 0, children, className, ...rest }) 
 }
 
 /** Heading with one word swapped for the serif italic accent: <Heading pre="MADE TO" accent="move." /> */
-export function Heading({ as: Tag = 'h2', pre, accent, post, className = '' }) {
+export function Heading({ as: Tag = 'h2', pre, accent, post, className = '', id }) {
   return (
-    <Tag className={'display ' + className}>
+    <Tag id={id} className={'display ' + className}>
       {pre}{pre && ' '}<em className="accent">{accent}</em>{post && ' '}{post}
     </Tag>
   )
@@ -250,7 +251,7 @@ function Hero() {
       </motion.aside>
 
       <div className="hero-bar">
-        <a href="#work" className="hb-item"><span className="hb-play"><Play size={11} aria-hidden="true" /></span>Open latest build</a>
+        <button type="button" className="hb-item" onClick={e => window.dispatchEvent(new CustomEvent('open-work', { detail: { title: 'DocketSync', from: e.currentTarget } }))}><span className="hb-play"><Play size={11} aria-hidden="true" /></span>Open latest build</button>
         <a href="#work" className="hb-item hb-center">Scroll to discover <ArrowDown size={13} aria-hidden="true" /></a>
         <span className="hb-item hb-right">Edition 2026 / Ahmedabad</span>
       </div>
@@ -300,7 +301,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Ticker />
-        <Stub id="work" pre="WORK THAT" accent="moves." note="Phase 2 — work archive" />
+        <WorkSection Reveal={Reveal} Heading={Heading} />
         <Stub id="services" pre="WHAT I" accent="build." note="Phase 3 — services" />
         <Stub id="about" pre="ONE BUILDER," accent="three" note="Phase 4 — about" />
         <Stub id="contact" pre="LET’S WORK" accent="together." note="Phase 5 — contact" />

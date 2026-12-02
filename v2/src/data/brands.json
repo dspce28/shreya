@@ -1,0 +1,90 @@
+[
+  {
+    "file": "/Asset/icons/apps-script.svg",
+    "name": "Google Apps Script"
+  },
+  {
+    "file": "/Asset/icons/gemini.svg",
+    "name": "Google Gemini"
+  },
+  {
+    "file": "/Asset/icons/claude.svg",
+    "name": "Claude"
+  },
+  {
+    "file": null,
+    "name": "GPT-4"
+  },
+  {
+    "file": null,
+    "name": "Sarvam AI"
+  },
+  {
+    "file": "/Asset/icons/python.svg",
+    "name": "Python"
+  },
+  {
+    "file": "/Asset/icons/javascript.svg",
+    "name": "JavaScript"
+  },
+  {
+    "file": "/Asset/icons/react.svg",
+    "name": "React"
+  },
+  {
+    "file": "/Asset/icons/nextjs.svg",
+    "name": "Next.js"
+  },
+  {
+    "file": "/Asset/icons/nodejs.svg",
+    "name": "Node.js"
+  },
+  {
+    "file": "/Asset/icons/threejs.svg",
+    "name": "Three.js"
+  },
+  {
+    "file": "/Asset/icons/gsap.svg",
+    "name": "GreenSock"
+  },
+  {
+    "file": "/Asset/icons/html5.svg",
+    "name": "HTML5"
+  },
+  {
+    "file": "/Asset/icons/css.svg",
+    "name": "CSS"
+  },
+  {
+    "file": "/Asset/icons/php.svg",
+    "name": "PHP"
+  },
+  {
+    "file": "/Asset/icons/mysql.svg",
+    "name": "MySQL"
+  },
+  {
+    "file": "/Asset/icons/odoo.svg",
+    "name": "Odoo"
+  },
+  {
+    "file": "/Asset/icons/google-sheets.svg",
+    "name": "Google Sheets"
+  },
+  {
+    "file": "/Asset/icons/google-calendar.svg",
+    "name": "Google Calendar"
+  },
+  {
+    "file": "/Asset/icons/gmail.svg",
+    "name": "Gmail"
+  },
+  {
+    "file": "/Asset/icons/whatsapp.svg",
+    "name": "WhatsApp"
+  },
+  {
+    "file": "/Asset/icons/hostinger.svg",
+    "name": "Hostinger"
+  }
+]
