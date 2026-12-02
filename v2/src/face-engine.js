@@ -7,17 +7,17 @@
 
 const FACE = n => `/Asset/face/${n}.webp`
 const NAMES = ['rest', 'closed', 'half', 'right', 'up', 'upleft', 'downleft',
-  'winkl', 'winkr', 'cross', 'dizzy', 'angry', 'kiss', 'puff', 'grin', 'laugh', 'ouch', 'shock',
+  'winkl', 'winkr', 'cross', 'dizzy', 'angry', 'grin', 'laugh', 'ouch', 'shock',
   'scared', 'raised', 'deadpan', 'scrunch', 'shy', 'smug', 'hearts']
 
 // sixteen gaze directions mapped onto the gaze pictures that exist
 const RING = ['e', 'ene', 'ne', 'nne', 'n', 'nnw', 'nw', 'wnw', 'w', 'wsw', 'sw', 'ssw', 's', 'sse', 'se', 'ese']
 const EYEFILE = { e: 'right', ene: 'right', ne: 'right', nne: 'up', n: 'up', nnw: 'up', nw: 'upleft', wnw: 'upleft', w: 'upleft', wsw: 'downleft', sw: 'downleft', ssw: 'downleft', s: 'half', sse: 'half', se: 'right', ese: 'right', half: 'half', closed: 'closed' }
 
-// landmarks of this face in picture space (0..1 across the 600×600 floating-head picture)
-const FACE_C = [0.503, 0.483], FACE_R = [0.229, 0.267]
-const EYE_V = 0.433
-const SPOT = { nose: [0.5, 0.542], brow: [0.492, 0.383], cheekR: [0.667, 0.583], cheekL: [0.333, 0.583], mouth: [0.5, 0.63] }
+// landmarks of this face in picture space (0..1 across the 800×800 head-and-shoulders picture)
+const FACE_C = [0.4875, 0.3625], FACE_R = [0.171, 0.2]
+const EYE_V = 0.325
+const SPOT = { nose: [0.485, 0.406], brow: [0.479, 0.2875], cheekR: [0.61, 0.4375], cheekL: [0.36, 0.4375], mouth: [0.485, 0.4725] }
 const NEAR = 0.15   // eyes follow only while the pointer is within 15% of the picture's edge
 
 export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = '[data-face-hearts]' }) {
@@ -134,27 +134,27 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
     shifty: [['eye:w', 60, 520], ['eye:e', 60, 600], ['eye:w', 60, 400], ['eye:rest', 60, 260]],
     roll: [['eye:w', 70, 200], ['eye:wnw', 50, 55], ['eye:nw', 50, 55], ['eye:nnw', 50, 60], ['eye:n', 50, 140], ['eye:nne', 50, 60], ['eye:ne', 50, 55], ['eye:ene', 50, 55], ['eye:e', 50, 240], ['eye:rest', 90, 200], ['deadpan', 120, 700]],
     doze: [['half', 450, 700, { lean: [0.006, 0.006] }], ['closed', 320, 500, { lean: [0.012, 0.012] }], ['half', 200, 340], ['closed', 400, 1100, { lean: [0.02, 0.02] }], ['closed', 260, 3400, { lean: [0.03, 0.03], wake: 1 }], ['shock', 50, 650, { jolt: [0.5, 0.5, 0, -0.9, 0.3] }]],
-    flirt: [['smug', 130, 520], ['winkr', 80, 420], ['kiss', 120, 560], ['hearts', 120, 900], ['shy', 160, 620]],
+    flirt: [['smug', 130, 520], ['winkr', 80, 420], ['hearts', 120, 900], ['shy', 160, 620]],
     cheeky: [['winkl', 90, 340], ['smug', 110, 900], ['grin', 120, 620]],
-    cross: [['cross', 140, 800], ['kiss', 130, 800], ['puff', 120, 700, { jolt: [SPOT.mouth[0], SPOT.mouth[1], 0, -0.25, 0.3] }], ['laugh', 90, 800]],
+    cross: [['cross', 140, 800], ['dizzy', 130, 700, { jolt: [SPOT.mouth[0], SPOT.mouth[1], 0, -0.25, 0.3] }], ['laugh', 90, 800]],
     sad: [['raised', 140, 500], ['deadpan', 240, 1200], ['shy', 200, 520]],
     wow: [['raised', 130, 900], ['grin', 140, 640]],
     fly: 'fly', tug: 'tug',
   }
   const ROTATION = ['shifty', 'fly', 'flirt', 'roll', 'tug', 'cross', 'doze', 'cheeky', 'wow', 'sad']
   const ZONES = {
-    hover: { eyeL: 'winkl', eyeR: 'winkr', nose: 'cross', mouth: 'kiss' },
-    tap: { brow: 'angry', eyeL: 'ouch', eyeR: 'ouch', nose: 'scrunch', mouth: 'laugh', cheek: 'puff', chin: 'grin' },
+    hover: { eyeL: 'winkl', eyeR: 'winkr', nose: 'cross', mouth: 'shy' },
+    tap: { brow: 'angry', eyeL: 'ouch', eyeR: 'ouch', nose: 'scrunch', mouth: 'laugh', cheek: 'grin', chin: 'grin' },
   }
   const zoneAt = (u, v) => {
     const a = (u - FACE_C[0]) / FACE_R[0], b = (v - FACE_C[1]) / FACE_R[1]
-    if (a * a + b * b > 1) return 'hair'
-    if (v < 0.40) return 'brow'
-    if (Math.abs(v - EYE_V) < 0.05 && u > 0.317 && u < 0.45) return 'eyeL'
-    if (Math.abs(v - EYE_V) < 0.05 && u > 0.542 && u < 0.687) return 'eyeR'
-    if (Math.abs(u - SPOT.nose[0]) < 0.065 && v < 0.593) return 'nose'
-    if (v > 0.597 && v < 0.667 && Math.abs(u - SPOT.mouth[0]) < 0.12) return 'mouth'
-    return v > 0.667 ? 'chin' : 'cheek'
+    if (a * a + b * b > 1) return v < 0.55 ? 'hair' : 'body'
+    if (v < 0.30) return 'brow'
+    if (Math.abs(v - EYE_V) < 0.038 && u > 0.347 && u < 0.448) return 'eyeL'
+    if (Math.abs(v - EYE_V) < 0.038 && u > 0.516 && u < 0.625) return 'eyeR'
+    if (Math.abs(u - SPOT.nose[0]) < 0.05 && v < 0.445) return 'nose'
+    if (v > 0.4475 && v < 0.5 && Math.abs(u - SPOT.mouth[0]) < 0.09) return 'mouth'
+    return v > 0.5 ? 'chin' : 'cheek'
   }
 
   // state
@@ -194,7 +194,7 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
       ['cross', 110, 950, { jolt: [...SPOT.nose, 0, 0.28, 0.05] }],
       ['smug', 90, 340, { call: moveFly(0.5, 0.2, 280) }], ['deadpan', 110, 480, { call: moveFly(...SPOT.nose, 320) }],
       ['cross', 90, 560, { jolt: [...SPOT.nose, 0, 0.28, 0.05] }],
-      ['kiss', 90, 620, { call: moveFly(1.5, -0.35, 600) }], ['smug', 120, 600]]
+      ['shock', 90, 620, { call: moveFly(1.5, -0.35, 600) }], ['smug', 120, 600]]
   }
   function tugAct() {
     handTo = [1.3, 0.75]; hand.style.opacity = 1; hand.classList.remove('shut')

@@ -9,8 +9,8 @@ function LiveFace() {
   return (
     <div className="face-wrap" ref={wrap}>
       <div className="face-inner">
-        <img ref={fallback} className="face-fallback" src="/Asset/face/rest.webp" width="600" height="600"
-          alt="Shreya Patel, smiling, in a blue and magenta silk saree — drag her face, hover her eyes or lips" fetchpriority="high" draggable="false" />
+        <img ref={fallback} className="face-fallback" src="/Asset/face/rest.webp" width="800" height="800"
+          alt="Shreya Patel, smiling, in a blue and magenta silk saree" fetchpriority="high" draggable="false" />
         <canvas ref={canvas} className="face-gl" aria-hidden="true" />
         <div className="face-props" aria-hidden="true">
           <svg ref={fly} className="face-fly" viewBox="0 0 32 32"><path className="wing" d="M15 15C12 9.5 4.5 8.5 2 13c2.5 4.5 10 4.5 13 2z" /><path className="wing r" d="M17 15c3-5.5 10.5-6.5 13-2-2.5 4.5-10 4.5-13 2z" /><ellipse cx="16" cy="19.5" rx="4" ry="6.5" /><circle cx="16" cy="11.5" r="3.3" /></svg>
@@ -27,7 +27,7 @@ export default function LivingPortrait() {
     return (
       <div className="face-wrap">
         <div className="face-inner">
-          <img className="face-fallback" src="/Asset/face/rest.webp" width="600" height="600" alt="Shreya Patel, smiling, in a blue and magenta silk saree" />
+          <img className="face-fallback" src="/Asset/face/rest.webp" width="800" height="800" alt="Shreya Patel, smiling, in a blue and magenta silk saree" />
         </div>
       </div>
     )
