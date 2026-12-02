@@ -7,7 +7,6 @@ import projects from './data/projects.json'
 import brands from './data/brands.json'
 
 /* Small data arrays — edit these to retarget the section. */
-const FEATURED = ['DocketSync', 'MedSlay', 'Divyank']
 const PAGE = 9
 const CATEGORIES = ['All', ...Array.from(new Set(projects.map(p => p.category)))]
 
@@ -85,16 +84,15 @@ function WorkCard({ p, index, onOpen }) {
 /* ------------------------------------------------------------------ */
 /* Work archive                                                        */
 /* ------------------------------------------------------------------ */
-export function WorkSection({ Reveal, Heading }) {
+export function WorkSection() {
   const on = useMotionOn()
-  const [all, setAll] = useState(false)
+  const all = true
   const [cat, setCat] = useState('All')
   const [q, setQ] = useState('')
   const [shown, setShown] = useState(PAGE)
   const [open, setOpen] = useState(null)
   const returnFocus = useRef(null)
 
-  const featured = useMemo(() => FEATURED.map(t => projects.find(p => p.title === t)).filter(Boolean), [])
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
     return projects.filter(p =>
@@ -104,7 +102,7 @@ export function WorkSection({ Reveal, Heading }) {
   }, [cat, q])
   useEffect(() => setShown(PAGE), [cat, q])
 
-  const list = all ? filtered.slice(0, shown) : featured
+  const list = filtered.slice(0, shown)
   const openItem = useCallback((p, el) => { returnFocus.current = el; setOpen(p) }, [])
   const close = useCallback(() => { setOpen(null); requestAnimationFrame(() => returnFocus.current?.focus()) }, [])
   useEffect(() => {
@@ -114,18 +112,10 @@ export function WorkSection({ Reveal, Heading }) {
   }, [openItem])
 
   return (
-    <section id="work" className="work" aria-labelledby="work-h">
-      <div className="sec-head">
-        <Reveal>
-          <p className="eyebrow">01 / Selected work</p>
-          <Heading id="work-h" pre="WORK THAT" accent="moves." />
-        </Reveal>
-        <Reveal delay={0.1} className="sec-head-side">
-          <p className="sec-lead">AI products in production, client prototypes, automations and websites — each one built around a real workflow.</p>
-          <button type="button" className="pill-btn" aria-expanded={all} aria-controls="work-grid" onClick={() => setAll(a => !a)}>
-            {all ? 'Featured only' : `All work (${projects.length})`} <ArrowUpRight size={15} aria-hidden="true" />
-          </button>
-        </Reveal>
+    <div id="work" className="work" role="region" aria-labelledby="work-h">
+      <div className="more-head">
+        <h3 id="work-h" className="more-h">More work <span>({projects.length})</span></h3>
+        <p className="sec-lead">AI products in production, client prototypes, automations and websites — each one built around a real workflow.</p>
       </div>
 
       {all && (
@@ -164,7 +154,7 @@ export function WorkSection({ Reveal, Heading }) {
       <ToolsRail />
 
       <AnimatePresence>{open && <WorkDialog key={open.title} item={open} onClose={close} />}</AnimatePresence>
-    </section>
+    </div>
   )
 }
 
