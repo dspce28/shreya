@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, Menu, Play, X, Pause, Sparkles, MapPin, Mail, 
 import { EASE, MotionContext, useMotionOn, useMotionState } from './shared.js'
 import { WorkSection } from './work.jsx'
 import LivingPortrait from './portrait.jsx'
+import { ThreeSides, ServicesBento } from './extras.jsx'
 
 /* ------------------------------------------------------------------ */
 /* Owner data used by the core sections. Facts only — nothing invented. */
@@ -318,41 +319,14 @@ function Char({ c, p, range }) {
   return <span className="ac"><span className="ac-ghost">{c}</span><motion.span className="ac-live" style={{ opacity }}>{c}</motion.span></span>
 }
 
-function Services() {
-  return (
-    <section id="services" className="services" aria-labelledby="svc-h">
-      <div className="sec-head">
-        <Reveal>
-          <p className="eyebrow">02 / Services</p>
-          <Heading id="svc-h" pre="WHAT I" accent="build." />
-        </Reveal>
-        <Reveal delay={0.1} className="sec-head-side"><p className="sec-lead">Five ways I help teams — each one grounded in work I have actually shipped or delivered.</p></Reveal>
-      </div>
-      <ol className="svc-list">
-        {SERVICES.map((sv, i) => (
-          <Reveal as="li" key={sv.name} className="svc" delay={i * 0.06}>
-            <span className="svc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <div><h3 className="svc-name">{sv.name}</h3><p className="svc-text">{sv.text}</p></div>
-          </Reveal>
-        ))}
-      </ol>
-    </section>
-  )
-}
-
 function About() {
   return (
     <section id="about" className="about" aria-labelledby="about-h">
       <Reveal>
-        <p className="eyebrow">03 / About</p>
-        <Heading id="about-h" pre="ONE BUILDER," accent="three sides." />
+        <p className="eyebrow">04 / About</p>
+        <Heading id="about-h" pre="THE PERSON" accent="behind it." />
       </Reveal>
       <AnimatedText className="about-text" text={ABOUT} />
-      <Reveal as="ul" className="about-sides">
-        {[['AI developer', 'by craft'], ['Strategist', 'by experience'], ['Educator', 'by heart']].map(([a, b]) => (
-          <li key={a}><b>{a}</b><em className="accent">{b}</em></li>
-        ))}
-      </Reveal>
     </section>
   )
 }
@@ -367,7 +341,7 @@ function Contact() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-h">
       <Reveal>
-        <p className="eyebrow">04 / Contact</p>
+        <p className="eyebrow">05 / Contact</p>
         <Heading id="contact-h" pre="LET’S WORK" accent="together." />
       </Reveal>
       <div className="contact-grid">
@@ -405,7 +379,8 @@ export default function App() {
         <Hero />
         <Ticker />
         <WorkSection Reveal={Reveal} Heading={Heading} />
-        <Services />
+        <ServicesBento Reveal={Reveal} Heading={Heading} />
+        <ThreeSides Reveal={Reveal} />
         <About />
         <Contact />
       </main>
