@@ -180,7 +180,11 @@ export function AgentsRail({ Reveal, Heading }) {
     }
     measure()
     addEventListener('resize', measure)
-    return () => removeEventListener('resize', measure)
+    addEventListener('load', measure)
+    document.fonts?.ready.then(measure)
+    const ro = new ResizeObserver(measure)
+    if (track.current) ro.observe(track.current)
+    return () => { removeEventListener('resize', measure); removeEventListener('load', measure); ro.disconnect() }
   }, [on])
 
   const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end end'] })
