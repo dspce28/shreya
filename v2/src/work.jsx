@@ -60,7 +60,6 @@ function WorkCard({ p, index, onOpen }) {
         onPointerMove={move}
         onPointerLeave={leave}
         style={on ? { rotateX: rx, rotateY: ry, transformPerspective: 900 } : undefined}
-        aria-label={`${p.title} — ${p.subtitle}. Open details`}
       >
         <span className="wcard-media">
           <motion.span className="wcard-img" style={on ? { x: ix, y: iy, scale: 1.08 } : undefined}>
@@ -76,6 +75,7 @@ function WorkCard({ p, index, onOpen }) {
             <span className="wsub">{p.subtitle}</span>
           </span>
           <span className="wcat">{p.category}</span>
+          <span className="sr-only">, open details</span>
         </span>
       </motion.button>
     </motion.li>
@@ -109,8 +109,10 @@ export function WorkSection({ Reveal, Heading }) {
   const close = useCallback(() => { setOpen(null); requestAnimationFrame(() => returnFocus.current?.focus()) }, [])
   useEffect(() => {
     const h = e => { const p = projects.find(x => x.title === e.detail.title); if (p) openItem(p, e.detail.from) }
+    const h2 = e => openItem(e.detail.item, e.detail.from)
     window.addEventListener('open-work', h)
-    return () => window.removeEventListener('open-work', h)
+    window.addEventListener('open-item', h2)
+    return () => { window.removeEventListener('open-work', h); window.removeEventListener('open-item', h2) }
   }, [openItem])
 
   return (
@@ -236,7 +238,7 @@ function ToolsRail() {
         >
           <motion.ul ref={track} className="tools-track" style={on ? { x } : undefined}>
             {(on ? items : brands).map((b, i) => (
-              <li key={i} aria-hidden={on && i >= brands.length ? 'true' : undefined}><Brand b={b} /></li>
+              <li key={i} aria-hidden={on && i >= brands.length ? 'true' : undefined}><Brand b={b} focusable={!(on && i >= brands.length)} /></li>
             ))}
           </motion.ul>
         </div>
@@ -245,9 +247,9 @@ function ToolsRail() {
   )
 }
 
-function Brand({ b }) {
+function Brand({ b, focusable = true }) {
   return (
-    <span className="brand" tabIndex={0}>
+    <span className="brand" tabIndex={focusable ? 0 : undefined}>
       {b.file ? <img src={b.file} alt="" width="22" height="22" loading="lazy" /> : <span className="brand-dot" aria-hidden="true">✦</span>}
       <span>{b.name}</span>
     </span>
@@ -329,7 +331,8 @@ export function WorkDialog({ item, onClose }) {
       {item.mobile && <div className="phone"><Img src={item.mobile} alt={`${item.title} on a phone`} eager /></div>}
     </div>
   )
-  else media = <Img src={item.image} alt={item.title} width={item.width} height={item.height} eager className="dlg-still" />
+  else if (item.image) media = <Img src={item.image} alt={item.title} width={item.width} height={item.height} eager className="dlg-still" />
+  else media = null
 
   return createPortal(
     <motion.div className="dlg-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) onClose() }}
@@ -338,7 +341,7 @@ export function WorkDialog({ item, onClose }) {
         initial={on ? { opacity: 0, y: 40, scale: 0.97 } : false} animate={{ opacity: 1, y: 0, scale: 1 }} exit={on ? { opacity: 0, y: 30, scale: 0.98 } : undefined}
         transition={{ duration: 0.5, ease: EASE }}>
         <button type="button" className="dlg-close icon-btn" onClick={onClose} aria-label="Close" data-autofocus><X size={20} /></button>
-        <div className="dlg-media">{media}</div>
+        {media && <div className="dlg-media">{media}</div>}
         <div className="dlg-foot">
           <div className="dlg-main">
             <p className="eyebrow">{typeLabel(item)} · {item.category}{item.year ? ` · ${item.year}` : ''}</p>
@@ -348,10 +351,8 @@ export function WorkDialog({ item, onClose }) {
             {item.points?.length > 0 && <ul className="dlg-points">{item.points.map(x => <li key={x}>{x}</li>)}</ul>}
           </div>
           <div className="dlg-side">
-            <p className="dlg-label">Role</p>
-            <p className="dlg-role">{item.role}</p>
-            <p className="dlg-label">Built with</p>
-            <ul className="dlg-tags">{item.tags.map(t => <li key={t}>{t}</li>)}</ul>
+            {item.role && <><p className="dlg-label">{item.type === 'note' ? 'Year' : 'Role'}</p><p className="dlg-role">{item.role}</p></>}
+            {item.tags?.length > 0 && <><p className="dlg-label">Built with</p><ul className="dlg-tags">{item.tags.map(t => <li key={t}>{t}</li>)}</ul></>}
             {item.url && <a className="cta sm" href={item.url} target="_blank" rel="noopener noreferrer">{item.type === 'website' ? 'Visit website' : 'Open original'} <ArrowUpRight size={15} aria-hidden="true" /></a>}
           </div>
         </div>

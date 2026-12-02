@@ -6,6 +6,7 @@ import { WorkSection } from './work.jsx'
 import LivingPortrait from './portrait.jsx'
 import { ThreeSides, ServicesBento } from './extras.jsx'
 import { AboutFull, DataFlow, AgentsRail, Spotlight } from './extras2.jsx'
+import { Journey, BuildingInPublic, LatestBuild, Footer } from './extras3.jsx'
 
 /* ------------------------------------------------------------------ */
 /* Owner data used by the core sections. Facts only — nothing invented. */
@@ -156,7 +157,7 @@ function Header() {
     <>
     <header className="site-header">
       <div className="hdr-inner">
-        <a href="#top" className="wordmark" aria-label="Shreya Patel — home">SHREYA<sup>™</sup></a>
+        <a href="#top" className="wordmark">SHREYA<sup>™</sup></a>
         <nav className="nav" aria-label="Main">
           {NAV.map(n => (
             <a key={n.id} href={'#' + n.id} className={active === n.id ? 'is-active' : ''} aria-current={active === n.id ? 'true' : undefined}>{n.label}</a>
@@ -305,7 +306,8 @@ function AnimatedText({ text, className }) {
   const words = text.split(' '), total = text.length
   let pos = 0
   return (
-    <p ref={ref} className={className} aria-label={text}>
+    <p ref={ref} className={className}>
+      <span className="sr-only">{text}</span>
       {words.map((w, wi) => {
         const chars = (w + (wi < words.length - 1 ? ' ' : '')).split('')
         const el = <span key={wi} className="aw" aria-hidden="true">{chars.map((c, ci) => { const st = (pos + ci) / total; return <Char key={ci} c={c} p={scrollYProgress} range={[st, Math.min(1, st + 8 / total)]} /> })}</span>
@@ -330,7 +332,7 @@ function Contact() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-h">
       <Reveal>
-        <p className="eyebrow">08 / Contact</p>
+        <p className="eyebrow">09 / Contact</p>
         <Heading id="contact-h" pre="LET’S WORK" accent="together." />
       </Reveal>
       <div className="contact-grid">
@@ -339,6 +341,7 @@ function Contact() {
           <a href={`https://www.instagram.com/${CONTACT.instagram}/`} target="_blank" rel="noopener noreferrer"><Instagram size={18} aria-hidden="true" /><span>@{CONTACT.instagram}</span></a>
           <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}><Phone size={18} aria-hidden="true" /><span>{CONTACT.phone}</span></a>
           <p><MapPin size={18} aria-hidden="true" /><span>{OWNER.city}</span></p>
+          <LatestBuild />
         </Reveal>
         <Reveal as="form" className="contact-form" delay={0.1} onSubmit={send}>
           <label>Your name<input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} autoComplete="name" required /></label>
@@ -374,9 +377,11 @@ export default function App() {
         <DataFlow Reveal={Reveal} Heading={Heading} />
         <AgentsRail Reveal={Reveal} Heading={Heading} />
         <Spotlight Reveal={Reveal} />
+        <Journey Reveal={Reveal} Heading={Heading} />
+        <BuildingInPublic />
         <Contact />
       </main>
-      <footer className="footer"><span>© {new Date().getFullYear()} Shreya Patel</span><span>AI Developer · Prompt Engineer · {OWNER.city}</span></footer>
+      <Footer email={CONTACT.email} phone={CONTACT.phone} instagram={CONTACT.instagram} />
     </MotionContext.Provider>
   )
 }
