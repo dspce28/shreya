@@ -1,429 +1,693 @@
 [
-  {
-    "type": "image",
-    "title": "2D → 3D Walkthrough",
-    "subtitle": "Floor plan to walkable 3D",
-    "description": "A web app that turns a flat 2D floor plan into a 3D model you can walk through in the browser — so clients can feel a space before it is built.",
-    "points": [
-      "Upload or sketch a plan; walls, doors and rooms are extruded into 3D",
-      "First-person walkthrough and orbit views, right in the browser",
-      "Built for architects, interior designers and real-estate presentations"
-    ],
-    "tags": [
-      "Three.js",
-      "WebGL",
-      "JavaScript",
-      "3D"
-    ],
-    "role": "Solo build — product, prompts & code",
-    "category": "Web & Design",
-    "recent": true,
-    "live": false,
-    "media": null,
-    "image": "/Asset/work/walkthrough.webp",
-    "width": 1400,
-    "height": 933
-  },
-  {
-    "type": "image",
-    "title": "AI Marketing Automations",
-    "subtitle": "Digital marketing on autopilot",
-    "description": "AI automation workflows for digital marketing — content generation, scheduling, lead capture and reporting stitched together so a small team can run like a big one.",
-    "points": [
-      "AI-written captions, posts and ad copy in the brand's voice",
-      "Automated lead capture, follow-ups and CRM updates",
-      "Scheduled publishing and performance summaries"
-    ],
-    "tags": [
-      "LLM APIs",
-      "Workflow automation",
-      "Google Apps Script",
-      "Prompt design"
-    ],
-    "role": "Solo build — product, prompts & code",
-    "category": "Automation",
-    "recent": true,
-    "live": false,
-    "media": null,
-    "image": "/Asset/work/marketing.webp",
-    "width": 1400,
-    "height": 933
-  },
-  {
-    "type": "image",
-    "title": "Catering Brand & Website",
-    "subtitle": "Identity + web design",
-    "description": "Complete brand design and website for a catering business — visual identity, menus and a site built to turn visitors into event enquiries.",
-    "points": [
-      "Logo, colour palette and menu design",
-      "Responsive website with services, packages and gallery",
-      "Enquiry flow for weddings, corporate and private events"
-    ],
-    "tags": [
-      "Branding",
-      "UI design",
-      "HTML/CSS",
-      "GSAP"
-    ],
-    "role": "Solo build — product, prompts & code",
-    "category": "Web & Design",
-    "recent": true,
-    "live": false,
-    "media": null,
-    "image": "/Asset/work/catering.webp",
-    "width": 1400,
-    "height": 933
-  },
-  {
-    "type": "image",
-    "title": "Horror Experience Site",
-    "subtitle": "Immersive, atmospheric web",
-    "description": "An immersive horror-themed website built around atmosphere — dark visuals, motion and reveal-on-scroll storytelling that pulls the visitor in.",
-    "points": [
-      "Cinematic scroll-driven storytelling",
-      "Custom motion, flicker and reveal effects",
-      "Mood-first visual design"
-    ],
-    "tags": [
-      "GSAP",
-      "Canvas",
-      "CSS animation",
-      "Storytelling"
-    ],
-    "role": "Solo build — product, prompts & code",
-    "category": "Web & Design",
-    "recent": true,
-    "live": false,
-    "media": null,
-    "image": "/Asset/work/horror.webp",
-    "width": 1400,
-    "height": 933
-  },
-  {
-    "type": "website",
-    "title": "DocketSync",
-    "subtitle": "AI legal workflow platform",
-    "description": "A three-module platform for High Court advocates that removes the manual work of tracking cases, dictating notes and converting legal documents.",
-    "points": [
-      "Cause-list automation: reads court PDFs from email, extracts hearings by OCR and syncs them to each advocate's sheet and calendar",
-      "Watches the live court board every 15 seconds and alerts as the advocate's matter approaches",
-      "Live dictation in English, Hindi and Gujarati, cleaned up by AI into notes or drafts, exported to DOCX",
-      "Gujarati + English PDF-to-Word converter with in-browser page editing",
-      "Designed to cut manual case-tracking effort by ~80%; tiered subscriptions with usage credits"
-    ],
-    "tags": [
-      "Google Apps Script",
-      "Gmail / Calendar / Sheets APIs",
-      "Sarvam AI",
-      "Gemini",
-      "Claude",
-      "PDF.js",
-      "PHP"
-    ],
-    "role": "Solo build — product, prompts & code",
-    "category": "AI Products",
-    "recent": false,
-    "live": true,
-    "media": null,
-    "image": "/Asset/work/docketsync.webp",
-    "width": 1440,
-    "height": 900,
-    "mobile": "/Asset/work/docketsync-m.webp"
-  },
-  {
-    "type": "website",
-    "title": "MedSlay",
-    "subtitle": "AI OPD voice documentation",
-    "description": "Turns doctor–patient consultation audio into structured OPD notes inside a hospital management system.",
-    "points": [
-      "Covers 18 clinical specialisations",
-      "Prescriptions returned as structured records — salt, dosage, duration, indication — matched to the hospital formulary",
-      "Production hardening: exponential-backoff retries, duplicate-call removal, payload-size fixes",
-      "Extended into a 4-module hospital AI proposal: voice docs, pharmacy inventory prediction, image pre-screening, bed management"
-    ],
-    "tags": [
-      "Speech-to-text",
-      "Gemini",
-      "Odoo HMS",
-      "Python",
-      "Apps Script"
-    ],
-    "role": "Solo build — product, prompts & code",
-    "category": "AI Products",
-    "recent": false,
-    "live": true,
-    "media": null,
-    "image": "/Asset/work/medslay.webp",
-    "width": 1440,
-    "height": 900,
-    "mobile": "/Asset/work/medslay-m.webp"
-  },
-  {
-    "type": "website",
-    "title": "Divyank",
-    "subtitle": "Disability assessment",
-    "description": "A disability assessment platform built around India's Rights of Persons with Disabilities (RPwD) Act, 2016.",
-    "points": [
-      "Structured assessment workflows",
-      "Aligned with the RPwD Act framework"
-    ],
-    "tags": [
-      "Web app",
-      "Healthcare",
-      "Compliance"
-    ],
-    "role": "Solo build — product, prompts & code",
-    "category": "AI Products",
-    "recent": false,
-    "live": true,
-    "media": null,
-    "image": "/Asset/work/divyank.webp",
-    "width": 1440,
-    "height": 900,
-    "mobile": "/Asset/work/divyank-m.webp"
-  },
-  {
-    "type": "website",
-    "title": "Reel",
-    "subtitle": "Short-form video intelligence",
-    "description": "Pre-release performance intelligence for short-form video, so creators can assess a reel before they publish it.",
-    "points": [
-      "Scores hooks, pacing and fit before posting",
-      "Actionable suggestions to improve reach"
-    ],
-    "tags": [
-      "Generative AI",
-      "Video",
-      "Creators"
-    ],
-    "role": "Solo build — product, prompts & code",
-    "category": "AI Products",
-    "recent": false,
-    "live": true,
-    "media": null,
-    "image": "/Asset/work/reel.webp",
-    "width": 1440,
-    "height": 900,
-    "mobile": "/Asset/work/reel-m.webp"
-  },
-  {
-    "type": "website",
-    "title": "Ad Video Intelligence",
-    "subtitle": "AI for video ad creatives",
-    "description": "AI performance intelligence for video ad creatives — understand why an ad will or won't work before spending on it.",
-    "points": [
-      "Creative scoring and platform-fit analysis",
-      "Recommendations before media spend"
-    ],
-    "tags": [
-      "Generative AI",
-      "Ad tech",
-      "Video"
-    ],
-    "role": "Solo build — product, prompts & code",
-    "category": "AI Products",
-    "recent": false,
-    "live": true,
-    "media": null,
-    "image": "/Asset/work/adsense.webp",
-    "width": 1440,
-    "height": 900,
-    "mobile": "/Asset/work/adsense-m.webp"
-  },
-  {
-    "type": "image",
-    "title": "Connect",
-    "subtitle": "Business messaging",
-    "description": "Automated business communication across WhatsApp, SMS and RSS. Currently in development.",
-    "points": [
-      "Multi-channel automated messaging",
-      "Template and trigger-based flows"
-    ],
-    "tags": [
-      "WhatsApp",
-      "SMS",
-      "Automation"
-    ],
-    "role": "Solo build — product, prompts & code",
-    "category": "AI Products",
-    "recent": false,
-    "live": false,
-    "media": null,
-    "image": "/Asset/work/connect.webp",
-    "width": 1400,
-    "height": 933
-  },
-  {
-    "type": "image",
-    "title": "KIARA Revenue Engine",
-    "subtitle": "Retail AI agent",
-    "description": "An AI agent platform for jewellery retail, delivered as a live prototype and a data-rich proposal to client stakeholders.",
-    "points": [
-      "RFM customer segmentation and festive-calendar strategy",
-      "Personalised product recommendations",
-      "16-week roadmap with ROI projections",
-      "12 data visualisations and a working demo"
-    ],
-    "tags": [
-      "GPT-4",
-      "Python",
-      "RFM analysis",
-      "Data viz"
-    ],
-    "role": "Concept, prompts & working prototype",
-    "category": "Client AI",
-    "recent": false,
-    "live": false,
-    "media": null,
-    "image": "/Asset/work/kiara.webp",
-    "width": 1400,
-    "height": 933
-  },
-  {
-    "type": "image",
-    "title": "EduCare",
-    "subtitle": "Medical college management",
-    "description": "An 11-module medical college management platform aligned to NMC, CBME and GMER 2023 norms.",
-    "points": [
-      "11 integrated modules",
-      "Delivered with a 15-tab plain-language requirements guide for medical directors"
-    ],
-    "tags": [
-      "Web platform",
-      "Education",
-      "Requirements design"
-    ],
-    "role": "Concept, prompts & working prototype",
-    "category": "Client AI",
-    "recent": false,
-    "live": false,
-    "media": null,
-    "image": "/Asset/work/educare.webp",
-    "width": 1400,
-    "height": 933
-  },
-  {
-    "type": "image",
-    "title": "StoryLab",
-    "subtitle": "9 AI tools for entertainment",
-    "description": "Nine standalone AI tools for OTT and entertainment clients, later unified into StoryLab v2 — one platform with a cinematic interface and full-screen module selector.",
-    "points": [
-      "Mood Board Generator · Drama Dial · Event Vibe Architect",
-      "Plot Twist Oracle · Collab Chemistry Engine · Villain Machine",
-      "Trend Time Machine · Content Roast + Rebrand · Viral Moment Radar",
-      "Pitch decks with live demos for each tool"
-    ],
-    "tags": [
-      "Generative AI APIs",
-      "JavaScript",
-      "HTML",
-      "UX"
-    ],
-    "role": "Concept, prompts & working prototype",
-    "category": "Client AI",
-    "recent": false,
-    "live": false,
-    "media": null,
-    "image": "/Asset/work/storylab.webp",
-    "width": 1400,
-    "height": 933
-  },
-  {
-    "type": "image",
-    "title": "ContentMRI",
-    "subtitle": "Video analysis",
-    "description": "Transcribes audio and samples frames in the browser, then returns timestamp-exact (MM:SS) edit suggestions and script rewrites.",
-    "points": [
-      "In-browser transcription and frame sampling",
-      "Timestamped edit notes and rewrites"
-    ],
-    "tags": [
-      "Generative AI",
-      "Canvas",
-      "Video"
-    ],
-    "role": "Concept, prompts & working prototype",
-    "category": "Client AI",
-    "recent": false,
-    "live": false,
-    "media": null,
-    "image": "/Asset/work/contentmri.webp",
-    "width": 1400,
-    "height": 933
-  },
-  {
-    "type": "image",
-    "title": "AdScope",
-    "subtitle": "Ad performance AI",
-    "description": "Scores ad videos on hook strength and platform fit, predicts engagement, and suggests budgets and A/B tests by audience, industry and platform.",
-    "points": [
-      "Hook and platform-fit scoring",
-      "Engagement prediction",
-      "Budget and A/B test suggestions"
-    ],
-    "tags": [
-      "Generative AI",
-      "Marketing",
-      "Analytics"
-    ],
-    "role": "Concept, prompts & working prototype",
-    "category": "Client AI",
-    "recent": false,
-    "live": false,
-    "media": null,
-    "image": "/Asset/work/adscope.webp",
-    "width": 1400,
-    "height": 933
-  },
-  {
-    "type": "image",
-    "title": "EchoRoom",
-    "subtitle": "Listener simulation",
-    "description": "An AI audience simulator that lets creators test scripts against synthetic listener personas before recording.",
-    "points": [
-      "Persona-based feedback on scripts",
-      "Spot drop-off points early"
-    ],
-    "tags": [
-      "Generative AI",
-      "Personas",
-      "Creators"
-    ],
-    "role": "Concept, prompts & working prototype",
-    "category": "Client AI",
-    "recent": false,
-    "live": false,
-    "media": null,
-    "image": "/Asset/work/echoroom.webp",
-    "width": 1400,
-    "height": 933
-  },
-  {
-    "type": "image",
-    "title": "15+ Client Websites",
-    "subtitle": "Production web delivery",
-    "description": "Fifteen-plus production websites designed and built for businesses and professionals — from finance to food.",
-    "points": [
-      "Loan advisory portal · Consulting firm website",
-      "IT company site with 3D tilt, magnetic cursor and products page",
-      "B2B SaaS event dashboard · E-commerce store",
-      "Professional portfolio · Café website · Dry-cleaning business site · and more"
-    ],
-    "tags": [
-      "HTML5",
-      "CSS3",
-      "Three.js",
-      "GSAP",
-      "Canvas",
-      "Hosting"
-    ],
-    "role": "Design & build for each client",
-    "category": "Web & Design",
-    "recent": false,
-    "live": false,
-    "media": null,
-    "image": "/Asset/work/websites.webp",
-    "width": 1400,
-    "height": 933
-  }
+ {
+  "type": "website",
+  "title": "DocketSync",
+  "subtitle": "AI legal workflow platform",
+  "description": "A three-module platform for High Court advocates that removes the manual work of tracking cases, dictating notes and converting legal documents.",
+  "points": [
+   "Cause-list automation: reads court PDFs from email, extracts hearings by OCR and syncs them to each advocate's sheet and calendar",
+   "Watches the live court board every 15 seconds and alerts as the advocate's matter approaches",
+   "Live dictation in English, Hindi and Gujarati, cleaned up by AI into notes or drafts, exported to DOCX",
+   "Gujarati + English PDF-to-Word converter with in-browser page editing",
+   "Designed to cut manual case-tracking effort by ~80%; tiered subscriptions with usage credits"
+  ],
+  "tags": [
+   "Google Apps Script",
+   "Gmail / Calendar / Sheets APIs",
+   "Sarvam AI",
+   "Gemini",
+   "Claude",
+   "PDF.js",
+   "PHP"
+  ],
+  "role": "Solo build — product, prompts & code",
+  "category": "AI Products",
+  "recent": false,
+  "live": true,
+  "media": null,
+  "image": "/Asset/work/docketsync.webp",
+  "width": 1440,
+  "height": 900,
+  "mobile": "/Asset/work/docketsync-m.webp"
+ },
+ {
+  "type": "website",
+  "title": "MedSlay",
+  "subtitle": "AI clinic software & EMR",
+  "description": "AI voice consultations for doctors: MedSlay listens during the visit, transcribes 22+ Indian languages into clinical English, and drafts the diagnosis, medicines and tests — the doctor confirms every word.",
+  "points": [
+   "Structured OPD notes inside Odoo HMS, across 18 clinical specialisations",
+   "Prescriptions as structured records (salt, dosage, duration, indication) matched to a hospital formulary",
+   "Production hardening: exponential-backoff retries, duplicate-call removal, payload-size fixes"
+  ],
+  "tags": [
+   "Speech-to-text",
+   "Gemini",
+   "Sarvam AI",
+   "Odoo HMS",
+   "Python"
+  ],
+  "role": "Solo build — product, prompts & code",
+  "category": "AI Products",
+  "recent": false,
+  "live": true,
+  "media": null,
+  "image": "/Asset/work/medslay.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://medslay.com/",
+  "mobile": "/Asset/work/medslay-m.webp"
+ },
+ {
+  "type": "website",
+  "title": "Divyank",
+  "subtitle": "Disability assessment calculator",
+  "description": "Standardised disability assessment built for India’s RPwD Act, 2016 — guideline-exact calculators across 21 specified disabilities, with every score traceable to the clause that produced it.",
+  "points": [
+   "Guideline-exact calculators for 21 specified disabilities",
+   "Every score traceable to its clause",
+   "Step-by-step worksheets doctors and individuals can follow"
+  ],
+  "tags": [
+   "Web app",
+   "Healthcare",
+   "Compliance"
+  ],
+  "role": "Solo build — product, prompts & code",
+  "category": "AI Products",
+  "recent": false,
+  "live": true,
+  "media": null,
+  "image": "/Asset/work/divyank.webp",
+  "width": 1440,
+  "height": 900,
+  "mobile": "/Asset/work/divyank-m.webp"
+ },
+ {
+  "type": "website",
+  "title": "Reel",
+  "subtitle": "Short-form video intelligence",
+  "description": "Pre-release performance intelligence for short-form video, so creators can assess a reel before they publish it.",
+  "points": [
+   "Scores hooks, pacing and fit before posting",
+   "Actionable suggestions to improve reach"
+  ],
+  "tags": [
+   "Generative AI",
+   "Video",
+   "Creators"
+  ],
+  "role": "Solo build — product, prompts & code",
+  "category": "AI Products",
+  "recent": false,
+  "live": true,
+  "media": null,
+  "image": "/Asset/work/reel.webp",
+  "width": 1440,
+  "height": 900,
+  "mobile": "/Asset/work/reel-m.webp"
+ },
+ {
+  "type": "website",
+  "title": "Ad Video Intelligence",
+  "subtitle": "AI for video ad creatives",
+  "description": "AI performance intelligence for video ad creatives — understand why an ad will or won't work before spending on it.",
+  "points": [
+   "Creative scoring and platform-fit analysis",
+   "Recommendations before media spend"
+  ],
+  "tags": [
+   "Generative AI",
+   "Ad tech",
+   "Video"
+  ],
+  "role": "Solo build — product, prompts & code",
+  "category": "AI Products",
+  "recent": false,
+  "live": true,
+  "media": null,
+  "image": "/Asset/work/adsense.webp",
+  "width": 1440,
+  "height": 900,
+  "mobile": "/Asset/work/adsense-m.webp"
+ },
+ {
+  "type": "website",
+  "title": "Connect",
+  "subtitle": "WhatsApp, SMS & RSS automation",
+  "description": "Business messaging on one platform: WhatsApp broadcast campaigns, an always-on chatbot, OTP verification and invoices — automated customer communication across WhatsApp, SMS and RSS.",
+  "points": [
+   "WhatsApp Business broadcast campaigns",
+   "Always-on chatbot for customer queries",
+   "OTP and transactional messages on one number"
+  ],
+  "tags": [
+   "WhatsApp API",
+   "Automation",
+   "Chatbots"
+  ],
+  "role": "Product, prompts & build",
+  "category": "AI Products",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/connect-real.webp",
+  "width": 1440,
+  "height": 900
+ },
+ {
+  "type": "image",
+  "title": "KIARA Revenue Engine",
+  "subtitle": "Retail AI agent",
+  "description": "An AI agent platform for jewellery retail, delivered as a live prototype and a data-rich proposal to client stakeholders.",
+  "points": [
+   "RFM customer segmentation and festive-calendar strategy",
+   "Personalised product recommendations",
+   "16-week roadmap with ROI projections",
+   "12 data visualisations and a working demo"
+  ],
+  "tags": [
+   "GPT-4",
+   "Python",
+   "RFM analysis",
+   "Data viz"
+  ],
+  "role": "Concept, prompts & working prototype",
+  "category": "Client AI",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/kiara.webp",
+  "width": 1400,
+  "height": 933
+ },
+ {
+  "type": "image",
+  "title": "EduCare",
+  "subtitle": "Medical college management",
+  "description": "An 11-module medical college management platform aligned to NMC, CBME and GMER 2023 norms.",
+  "points": [
+   "11 integrated modules",
+   "Delivered with a 15-tab plain-language requirements guide for medical directors"
+  ],
+  "tags": [
+   "Web platform",
+   "Education",
+   "Requirements design"
+  ],
+  "role": "Concept, prompts & working prototype",
+  "category": "Client AI",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/educare.webp",
+  "width": 1400,
+  "height": 933
+ },
+ {
+  "type": "image",
+  "title": "StoryLab",
+  "subtitle": "9 AI tools for entertainment",
+  "description": "Nine standalone AI tools for OTT and entertainment clients, later unified into StoryLab v2 — one platform with a cinematic interface and full-screen module selector.",
+  "points": [
+   "Mood Board Generator · Drama Dial · Event Vibe Architect",
+   "Plot Twist Oracle · Collab Chemistry Engine · Villain Machine",
+   "Trend Time Machine · Content Roast + Rebrand · Viral Moment Radar",
+   "Pitch decks with live demos for each tool"
+  ],
+  "tags": [
+   "Generative AI APIs",
+   "JavaScript",
+   "HTML",
+   "UX"
+  ],
+  "role": "Concept, prompts & working prototype",
+  "category": "Client AI",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/storylab.webp",
+  "width": 1400,
+  "height": 933
+ },
+ {
+  "type": "image",
+  "title": "ContentMRI",
+  "subtitle": "Video analysis",
+  "description": "Transcribes audio and samples frames in the browser, then returns timestamp-exact (MM:SS) edit suggestions and script rewrites.",
+  "points": [
+   "In-browser transcription and frame sampling",
+   "Timestamped edit notes and rewrites"
+  ],
+  "tags": [
+   "Generative AI",
+   "Canvas",
+   "Video"
+  ],
+  "role": "Concept, prompts & working prototype",
+  "category": "Client AI",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/contentmri.webp",
+  "width": 1400,
+  "height": 933
+ },
+ {
+  "type": "image",
+  "title": "AdScope",
+  "subtitle": "Ad performance AI",
+  "description": "Scores ad videos on hook strength and platform fit, predicts engagement, and suggests budgets and A/B tests by audience, industry and platform.",
+  "points": [
+   "Hook and platform-fit scoring",
+   "Engagement prediction",
+   "Budget and A/B test suggestions"
+  ],
+  "tags": [
+   "Generative AI",
+   "Marketing",
+   "Analytics"
+  ],
+  "role": "Concept, prompts & working prototype",
+  "category": "Client AI",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/adscope.webp",
+  "width": 1400,
+  "height": 933
+ },
+ {
+  "type": "image",
+  "title": "EchoRoom",
+  "subtitle": "Listener simulation",
+  "description": "An AI audience simulator that lets creators test scripts against synthetic listener personas before recording.",
+  "points": [
+   "Persona-based feedback on scripts",
+   "Spot drop-off points early"
+  ],
+  "tags": [
+   "Generative AI",
+   "Personas",
+   "Creators"
+  ],
+  "role": "Concept, prompts & working prototype",
+  "category": "Client AI",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/echoroom.webp",
+  "width": 1400,
+  "height": 933
+ },
+ {
+  "type": "website",
+  "title": "Aadhi Raat",
+  "subtitle": "Interactive horror story",
+  "description": "A trilingual (English, Hindi, Gujarati) horror experience told one scroll at a time — “Headphones on. Lights off.” — with sound design, a personal touch, and a gentler path without jump scares.",
+  "points": [
+   "Scroll-driven storytelling in three languages",
+   "Sound design and atmospheric visuals",
+   "Optional entry without jump scares and flashing"
+  ],
+  "tags": [
+   "Storytelling",
+   "Web audio",
+   "GSAP",
+   "Multilingual"
+  ],
+  "role": "Design & build",
+  "category": "Experiences",
+  "recent": true,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/aadhiraat.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://aadhi-raat-kappa.vercel.app/"
+ },
+ {
+  "type": "website",
+  "title": "Raat — The Last Passenger",
+  "subtitle": "Interactive horror story",
+  "description": "A second cinematic horror story in English, Hindi and Gujarati — a late-night journey that plays out on screen like a phone you shouldn’t have picked up.",
+  "points": [
+   "Cinematic, scroll-led narrative",
+   "Three languages",
+   "Jump-scare-free mode"
+  ],
+  "tags": [
+   "Next.js",
+   "Storytelling",
+   "Multilingual"
+  ],
+  "role": "Design & build",
+  "category": "Experiences",
+  "recent": true,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/raat.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://raat-last-passenger.vercel.app/"
+ },
+ {
+  "type": "website",
+  "title": "2D → 3D Walkthrough",
+  "subtitle": "G+2 Residence, real-time 3D",
+  "description": "A bespoke interior proposal for a three-level residence: floor plans turned into a real-time 3D walkthrough, so the client can walk every room and see every finish before a single wall goes up.",
+  "points": [
+   "Floor plans converted into a walkable 3D model",
+   "Real-time rendered rooms with interior finishes",
+   "Plan view and walkthrough in the browser"
+  ],
+  "tags": [
+   "Three.js",
+   "WebGL",
+   "3D",
+   "Vite"
+  ],
+  "role": "Design & build",
+  "category": "Experiences",
+  "recent": true,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/walkthrough-real.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://house-walkthrough-topaz.vercel.app/"
+ },
+ {
+  "type": "website",
+  "title": "Gesture Website",
+  "subtitle": "Hand-gesture navigation",
+  "description": "An IT services website you can navigate with hand gestures through the webcam — enable gestures and move through the site without touching the mouse.",
+  "points": [
+   "Webcam hand-gesture control",
+   "Full company website with services, products and portfolio"
+  ],
+  "tags": [
+   "Computer vision",
+   "JavaScript",
+   "Web design"
+  ],
+  "role": "Design & build",
+  "category": "Experiences",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/gesture.webp",
+  "width": 1440,
+  "height": 900
+ },
+ {
+  "type": "website",
+  "title": "Apna Catering",
+  "subtitle": "Wedding & event caterers, Glasgow",
+  "description": "Brand design and website for Apna Catering, Glasgow’s Indian wedding and event caterers — sample menus, catering services and enquiry flow for a client in Scotland.",
+  "points": [
+   "Brand and visual design",
+   "Sample menus and catering services",
+   "Live on the client’s own domain"
+  ],
+  "tags": [
+   "Branding",
+   "Web design",
+   "Hosting"
+  ],
+  "role": "Design & build",
+  "category": "Websites",
+  "recent": true,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/apnacatering.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://apnacatering.co.uk/"
+ },
+ {
+  "type": "website",
+  "title": "Jayesh Adhikari",
+  "subtitle": "Filmmaker portfolio — two versions",
+  "description": "Portfolio for a creative director and filmmaker: a classic site with an editing-timeline hero that plays real clips, and “Jayesh Bhai”, a playful version with a cartoon face you can pull.",
+  "points": [
+   "Timeline-style hero with real clips",
+   "Behind-the-scenes contact sheet, awards and press",
+   "Second playful version with an interactive face"
+  ],
+  "tags": [
+   "Next.js",
+   "Motion",
+   "WebGL"
+  ],
+  "role": "Design & build",
+  "category": "Websites",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/jayesh.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://jayesh-website.vercel.app/"
+ },
+ {
+  "type": "website",
+  "title": "Creative Acharya",
+  "subtitle": "Photographer & videographer portfolio",
+  "description": "Portfolio for photographer and videographer Chirag Acharya — services, portfolio, stories and a book-a-shoot flow.",
+  "points": [
+   "Portfolio and stories galleries",
+   "Book-a-shoot and WhatsApp contact"
+  ],
+  "tags": [
+   "Next.js",
+   "Photography",
+   "Web design"
+  ],
+  "role": "Design & build",
+  "category": "Websites",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/chirag.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://creativeacharya.vercel.app/"
+ },
+ {
+  "type": "website",
+  "title": "Shreya’s Kitchen",
+  "subtitle": "Café & home-style meals, Ahmedabad",
+  "description": "A food-ordering site for a café serving fresh, home-style meals — meal of the day, combos, menu and orders.",
+  "points": [
+   "Meal of the day and combos",
+   "Menu and online orders",
+   "Sign-in for regulars"
+  ],
+  "tags": [
+   "Next.js",
+   "E-commerce",
+   "UI design"
+  ],
+  "role": "Design & build",
+  "category": "Websites",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/cafe.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://shreyas-kitchen.vercel.app/"
+ },
+ {
+  "type": "website",
+  "title": "ENRJI",
+  "subtitle": "Apparel e-commerce",
+  "description": "“Wear your energy” — an apparel store for sweatshirts and tees with a lookbook, a virtual store and a virtual trial room.",
+  "points": [
+   "Shop, lookbook and collections",
+   "Virtual store and trial room"
+  ],
+  "tags": [
+   "Next.js",
+   "E-commerce",
+   "3D"
+  ],
+  "role": "Design & build",
+  "category": "Websites",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/enrji.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://enrji.vercel.app/"
+ },
+ {
+  "type": "website",
+  "title": "Swayambhuti Consultants",
+  "subtitle": "SME business transformation",
+  "description": "Website for an SME business-transformation consultancy — services, an SME performance engine, case studies, training and a free business health check.",
+  "points": [
+   "Services, industries and case studies",
+   "Free health check and audit booking"
+  ],
+  "tags": [
+   "Vite",
+   "Web design",
+   "Lead generation"
+  ],
+  "role": "Design & build",
+  "category": "Websites",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/swayambhuti.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://swayambhuti.vercel.app/"
+ },
+ {
+  "type": "website",
+  "title": "iAdvisory",
+  "subtitle": "Loan advisory portal",
+  "description": "“Every loan question, one straight answer.” A loan advisory portal with loan comparisons, calculators, CIBIL guides and an application flow.",
+  "points": [
+   "Loan comparison and calculators",
+   "CIBIL check and guides"
+  ],
+  "tags": [
+   "Next.js",
+   "Fintech",
+   "Calculators"
+  ],
+  "role": "Design & build",
+  "category": "Websites",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/iadvisory.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://iadvisory.vercel.app/"
+ },
+ {
+  "type": "website",
+  "title": "Aspen Cleaners",
+  "subtitle": "Dry cleaning & garment care, Ahmedabad",
+  "description": "A dry-cleaning website built around care for silk sarees, bridal lehengas and tailored suits — services, process, care guide, wardrobe studio and pickup scheduling.",
+  "points": [
+   "Pickup scheduling and WhatsApp booking",
+   "Care guide and wardrobe studio"
+  ],
+  "tags": [
+   "Vite",
+   "Web design",
+   "Local business"
+  ],
+  "role": "Design & build",
+  "category": "Websites",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/aspen.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://aspen-cleaners.vercel.app/"
+ },
+ {
+  "type": "website",
+  "title": "Only Perfume",
+  "subtitle": "Luxury perfume store",
+  "description": "“You decide how your man should smell.” A luxury perfume store where you describe him and the site recommends from the OP pair.",
+  "points": [
+   "Describe-him recommender",
+   "Product, notes and FAQ"
+  ],
+  "tags": [
+   "Vite",
+   "E-commerce",
+   "Copywriting"
+  ],
+  "role": "Design & build",
+  "category": "Websites",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/perfume.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://onlyperfume-luxe.vercel.app/"
+ },
+ {
+  "type": "website",
+  "title": "Devi Dry Fruits",
+  "subtitle": "Dry-fruit storefront",
+  "description": "A storefront for carefully selected dry fruits — shop, wholesale enquiries and the family story behind the brand.",
+  "points": [
+   "Shop and wholesale",
+   "Brand story"
+  ],
+  "tags": [
+   "Next.js",
+   "E-commerce"
+  ],
+  "role": "Design & build",
+  "category": "Websites",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/devi.webp",
+  "width": 1440,
+  "height": 900,
+  "url": "https://devi-dry-fruits-storefront.vercel.app/"
+ },
+ {
+  "type": "image",
+  "title": "Digital Marketing & AI Automations",
+  "subtitle": "Marketing, AI and web automations",
+  "description": "Digital marketing powered by AI and web automations — content generation, scheduling, lead capture, follow-ups and reporting stitched together so a small team can run like a big one.",
+  "points": [
+   "AI-written captions, posts and ad copy in the brand's voice",
+   "Automated lead capture, follow-ups and CRM updates",
+   "Scheduled publishing and performance summaries"
+  ],
+  "tags": [
+   "LLM APIs",
+   "Workflow automation",
+   "Google Apps Script",
+   "Prompt design"
+  ],
+  "role": "Solo build — product, prompts & code",
+  "category": "Design & Marketing",
+  "recent": true,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/marketing.webp",
+  "width": 1400,
+  "height": 933
+ },
+ {
+  "type": "website",
+  "title": "Digital Asset Design",
+  "subtitle": "Brand & social creatives",
+  "description": "Design of digital assets for brands — social media creatives, campaign graphics, menus and brand visuals that keep every channel consistent.",
+  "points": [
+   "Social media creatives and campaign graphics",
+   "Menus, brochures and brand visuals"
+  ],
+  "tags": [
+   "Design",
+   "Branding",
+   "Social media"
+  ],
+  "role": "Design & build",
+  "category": "Design & Marketing",
+  "recent": false,
+  "live": false,
+  "media": null,
+  "image": "/Asset/work/design.webp",
+  "width": 900,
+  "height": 562
+ }
 ]

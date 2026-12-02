@@ -21,13 +21,13 @@ const SIDES = [
   },
   {
     prefix: 'Strategist by', word: 'experience', num: '02',
-    line: 'Fifteen years of RFPs, CXO rooms and delivery — connecting business goals to the right technology.',
+    line: 'Fifteen years of RFPs, CXO rooms and delivery — for clients across India, the USA, Canada, the UK, Ukraine, South Africa and Dubai.',
     rows: [
       { kind: 'solid', text: 'RFPS' },
       { kind: 'outline', text: 'PROPOSALS' },
       { kind: 'mono', text: 'B2B · B2G · INTERNATIONAL IT' },
       { kind: 'gradient', text: 'DELIVERY' },
-      { kind: 'serif', text: 'from first call to close.', pills: ['India', 'UAE', 'USA', 'UK'] },
+      { kind: 'serif', text: 'from first call to close.', pills: ['India', 'USA', 'Canada', 'UK', 'Ukraine', 'South Africa', 'Dubai'] },
     ],
   },
   {
@@ -45,8 +45,8 @@ const SIDES = [
 
 const SERVICES = [
   { icon: Bot, name: 'AI Tool Development', text: 'Custom AI applications built around one real workflow — from prompt design to a tool your team uses every day.', big: true, image: '/Asset/work/docketsync.webp', open: 'DocketSync', cta: 'See DocketSync' },
-  { icon: Workflow, name: 'Workflow Automation', text: 'Email, documents, sheets and calendars wired together with AI, so repetitive work runs itself.', open: 'AI Marketing Automations', cta: 'See an automation' },
-  { icon: Globe, name: 'AI-Powered Websites', text: 'Fast, modern sites with motion and 3D, designed and shipped end to end.', big: true, image: '/Asset/work/websites.webp', open: '15+ Client Websites', cta: 'See the websites' },
+  { icon: Workflow, name: 'Workflow Automation', text: 'Email, documents, sheets and calendars wired together with AI, so repetitive work runs itself.', open: 'Digital Marketing & AI Automations', cta: 'See the automations' },
+  { icon: Globe, name: 'AI-Powered Websites', text: 'Fast, modern sites with motion and 3D, designed and shipped end to end.', big: true, image: '/Asset/work/apnacatering.webp', open: 'Apna Catering', cta: 'See Apna Catering' },
   { icon: Briefcase, name: 'Business & Technology Strategy', text: 'Solution design, proposals and RFPs, and delivery plans that connect goals to the right tech.', jump: '#about', cta: 'How I work' },
   { icon: GraduationCap, name: 'Teaching & Mentorship', text: 'Workshops, expert talks and hands-on training in AI, blockchain and cyber security.', jump: '#about', cta: 'About me' },
 ]

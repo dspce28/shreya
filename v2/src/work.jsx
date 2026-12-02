@@ -16,7 +16,8 @@ export function typeLabel(p) {
   if (p.type === 'youtube' || p.type === 'drive') return 'Film'
   if (p.type === 'render') return 'Breakdown'
   if (p.category === 'Client AI') return 'Prototype'
-  if (p.category === 'Automation') return 'Automation'
+  if (p.category === 'Experiences') return 'Experience'
+  if (p.category === 'Design & Marketing') return 'Design'
   return 'Website'
 }
 

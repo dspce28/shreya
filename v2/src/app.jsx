@@ -16,6 +16,7 @@ const OWNER = {
   last: 'Patel',
   email: 'dsp.ce28@gmail.com',
   city: 'Ahmedabad, India',
+  clients: 'Clients across India, USA, Canada, UK, Ukraine, South Africa & Dubai',
   roles: ['AI Developer', 'Prompt Engineer', 'IT Solutions Leader'],
   statement: ['I build AI tools.', 'I make them useful.'],
   manifesto: 'Legal, health, retail, creators — every tool starts with a real workflow.',
@@ -253,6 +254,7 @@ function Hero() {
           ))}
         </ul>
         <p className="place"><MapPin size={14} aria-hidden="true" /> {OWNER.city}</p>
+        <p className="place clients">{OWNER.clients}</p>
       </motion.aside>
 
       <div className="hero-bar">
