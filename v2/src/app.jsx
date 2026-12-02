@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, Mail, Instagram, Phone, MapPin, Send, Pause, Play } from 'lucide-react'
 import { MotionContext, useMotionOn, useMotionState } from './shared.js'
 import { WorkSection, WorkDialog, Img } from './work.jsx'
+import LivingPortrait from './portrait.jsx'
 import projects from './data/projects.json'
 
 /* ------------------------------------------------------------------ */
@@ -132,10 +133,9 @@ function Hero() {
         <FadeIn as="h1" className="hero-heading hero-h1" delay={0.15} y={40}>Hi, i&apos;m {OWNER.name}</FadeIn>
       </div>
 
-      {/* The living portrait goes here once the 13 face pictures exist; until then, the still portrait. */}
       <div className="hero-portrait">
         <FadeIn className="hero-portrait-inner" delay={0.6} y={30}>
-          <img src="/Asset/portrait.webp" width="666" height="1042" alt="Shreya Patel, smiling, in a blue and magenta silk saree" fetchpriority="high" />
+          <LivingPortrait />
         </FadeIn>
       </div>
 
