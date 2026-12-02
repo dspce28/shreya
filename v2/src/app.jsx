@@ -5,6 +5,7 @@ import { EASE, MotionContext, useMotionOn, useMotionState } from './shared.js'
 import { WorkSection } from './work.jsx'
 import LivingPortrait from './portrait.jsx'
 import { ThreeSides, ServicesBento } from './extras.jsx'
+import { AboutFull, DataFlow, AgentsRail, Spotlight } from './extras2.jsx'
 
 /* ------------------------------------------------------------------ */
 /* Owner data used by the core sections. Facts only — nothing invented. */
@@ -319,18 +320,6 @@ function Char({ c, p, range }) {
   return <span className="ac"><span className="ac-ghost">{c}</span><motion.span className="ac-live" style={{ opacity }}>{c}</motion.span></span>
 }
 
-function About() {
-  return (
-    <section id="about" className="about" aria-labelledby="about-h">
-      <Reveal>
-        <p className="eyebrow">04 / About</p>
-        <Heading id="about-h" pre="THE PERSON" accent="behind it." />
-      </Reveal>
-      <AnimatedText className="about-text" text={ABOUT} />
-    </section>
-  )
-}
-
 function Contact() {
   const [form, setForm] = useState({ name: '', type: 'AI tool', message: '' })
   const send = e => {
@@ -341,7 +330,7 @@ function Contact() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-h">
       <Reveal>
-        <p className="eyebrow">05 / Contact</p>
+        <p className="eyebrow">08 / Contact</p>
         <Heading id="contact-h" pre="LET’S WORK" accent="together." />
       </Reveal>
       <div className="contact-grid">
@@ -381,7 +370,10 @@ export default function App() {
         <WorkSection Reveal={Reveal} Heading={Heading} />
         <ServicesBento Reveal={Reveal} Heading={Heading} />
         <ThreeSides Reveal={Reveal} />
-        <About />
+        <AboutFull Reveal={Reveal} Heading={Heading} AnimatedText={AnimatedText} bio={ABOUT} />
+        <DataFlow Reveal={Reveal} Heading={Heading} />
+        <AgentsRail Reveal={Reveal} Heading={Heading} />
+        <Spotlight Reveal={Reveal} />
         <Contact />
       </main>
       <footer className="footer"><span>© {new Date().getFullYear()} Shreya Patel</span><span>AI Developer · Prompt Engineer · {OWNER.city}</span></footer>
