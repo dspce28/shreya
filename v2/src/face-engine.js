@@ -8,17 +8,17 @@
 const FACE = n => `/Asset/face/${n}.webp`
 const NAMES = ['rest', 'closed', 'half', 'right', 'up', 'upleft', 'downleft',
   'winkl', 'winkr', 'cross', 'dizzy', 'angry', 'kiss', 'puff', 'grin', 'laugh', 'ouch', 'shock',
-  'scared', 'raised', 'deadpan', 'scrunch', 'shy', 'smug', 'hearts', 'pink', 'blue', 'blonde']
+  'scared', 'raised', 'deadpan', 'scrunch', 'shy', 'smug', 'hearts']
 
 // sixteen gaze directions mapped onto the gaze pictures that exist
 const RING = ['e', 'ene', 'ne', 'nne', 'n', 'nnw', 'nw', 'wnw', 'w', 'wsw', 'sw', 'ssw', 's', 'sse', 'se', 'ese']
 const EYEFILE = { e: 'right', ene: 'right', ne: 'right', nne: 'up', n: 'up', nnw: 'up', nw: 'upleft', wnw: 'upleft', w: 'upleft', wsw: 'downleft', sw: 'downleft', ssw: 'downleft', s: 'half', sse: 'half', se: 'right', ese: 'right', half: 'half', closed: 'closed' }
-const HAIRS = ['pink', 'blue', 'blonde']
 
-// landmarks of this face in picture space (0..1 across the 848×845 cut-out)
-const FACE_C = [0.465, 0.361], FACE_R = [0.177, 0.237]
-const EYE_V = 0.302
-const SPOT = { nose: [0.465, 0.379], brow: [0.461, 0.266], cheekR: [0.583, 0.408], cheekL: [0.347, 0.408], mouth: [0.465, 0.441] }
+// landmarks of this face in picture space (0..1 across the 600×600 floating-head picture)
+const FACE_C = [0.503, 0.483], FACE_R = [0.229, 0.267]
+const EYE_V = 0.433
+const SPOT = { nose: [0.5, 0.542], brow: [0.492, 0.383], cheekR: [0.667, 0.583], cheekL: [0.333, 0.583], mouth: [0.5, 0.63] }
+const NEAR = 0.15   // eyes follow only while the pointer is within 15% of the picture's edge
 
 export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = '[data-face-hearts]' }) {
   const OVER = 1.7, N = 72, M = N + 1, SPAN = OVER / N, ORIGIN = 0.5 - OVER / 2
@@ -139,22 +139,22 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
     cross: [['cross', 140, 800], ['kiss', 130, 800], ['puff', 120, 700, { jolt: [SPOT.mouth[0], SPOT.mouth[1], 0, -0.25, 0.3] }], ['laugh', 90, 800]],
     sad: [['raised', 140, 500], ['deadpan', 240, 1200], ['shy', 200, 520]],
     wow: [['raised', 130, 900], ['grin', 140, 640]],
-    fly: 'fly', tug: 'tug', hair: 'hair',
+    fly: 'fly', tug: 'tug',
   }
-  const ROTATION = ['shifty', 'fly', 'flirt', 'roll', 'hair', 'tug', 'cross', 'doze', 'cheeky', 'wow', 'sad']
+  const ROTATION = ['shifty', 'fly', 'flirt', 'roll', 'tug', 'cross', 'doze', 'cheeky', 'wow', 'sad']
   const ZONES = {
     hover: { eyeL: 'winkl', eyeR: 'winkr', nose: 'cross', mouth: 'kiss' },
     tap: { brow: 'angry', eyeL: 'ouch', eyeR: 'ouch', nose: 'scrunch', mouth: 'laugh', cheek: 'puff', chin: 'grin' },
   }
   const zoneAt = (u, v) => {
     const a = (u - FACE_C[0]) / FACE_R[0], b = (v - FACE_C[1]) / FACE_R[1]
-    if (a * a + b * b > 1) return v < 0.62 ? 'hair' : 'body'
-    if (v < 0.27) return 'brow'
-    if (Math.abs(v - EYE_V) < 0.035 && u > 0.335 && u < 0.429) return 'eyeL'
-    if (Math.abs(v - EYE_V) < 0.035 && u > 0.494 && u < 0.597) return 'eyeR'
-    if (Math.abs(u - SPOT.nose[0]) < 0.045 && v < 0.415) return 'nose'
-    if (v > 0.418 && v < 0.467 && Math.abs(u - SPOT.mouth[0]) < 0.085) return 'mouth'
-    return v > 0.467 ? 'chin' : 'cheek'
+    if (a * a + b * b > 1) return 'hair'
+    if (v < 0.40) return 'brow'
+    if (Math.abs(v - EYE_V) < 0.05 && u > 0.317 && u < 0.45) return 'eyeL'
+    if (Math.abs(v - EYE_V) < 0.05 && u > 0.542 && u < 0.687) return 'eyeR'
+    if (Math.abs(u - SPOT.nose[0]) < 0.065 && v < 0.593) return 'nose'
+    if (v > 0.597 && v < 0.667 && Math.abs(u - SPOT.mouth[0]) < 0.12) return 'mouth'
+    return v > 0.667 ? 'chin' : 'cheek'
   }
 
   // state
@@ -167,9 +167,10 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
   let logical = 'rest', logicalMs = 70, eyeNow = 'closed', eyeNowMs = 40
   let nextBlink = 0, blinkStep = -1, blinkT = 0
   let leanX = 0, leanY = 0, lvX = 0, lvY = 0, wantLean = [0, 0]
-  let hairI = -1, wantEyes = null, handHeld = false, handGrip = false
+  let wantEyes = null, handHeld = false, handGrip = false
   let handFrom = [1.4, 0.9], handTo = [1.4, 0.9], flyFrom = [1.4, 0], flyTo = [1.4, 0], moveT = 0, moveMs = 1, flyPos = [1.4, 0], visible = true
 
+  const near = () => pu > -NEAR && pu < 1 + NEAR && pv > -NEAR && pv < 1 + NEAR
   const fileOf = cell => (cell === 'rest' ? 'rest' : EYEFILE[cell])
   const setFace = (n, ms) => { logical = tex[n] ? n : 'rest'; logicalMs = ms }
   const setEye = (cell, ms) => { if (tex[fileOf(cell)]) { eyeNow = cell; eyeNowMs = ms } }
@@ -179,7 +180,6 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
   }
   function compose(now) {
     if (logical !== 'rest') show(logical, logicalMs, now)
-    else if (hairI >= 0) show(HAIRS[hairI], 70, now)
     else show(fileOf(eyeNow), eyeNowMs, now)
   }
   const ringFor = (dx, dy) => RING[Math.round(((Math.atan2(-dy, dx) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 8)) % 16]
@@ -197,14 +197,13 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
       ['kiss', 90, 620, { call: moveFly(1.5, -0.35, 600) }], ['smug', 120, 600]]
   }
   function tugAct() {
-    handTo = [1.3, 0.7]; hand.style.opacity = 1; hand.classList.remove('shut')
+    handTo = [1.3, 0.75]; hand.style.opacity = 1; hand.classList.remove('shut')
     const g = (u, v, ms, face, grip) => [face, 90, ms, { call: now => { moveHand(u, v, ms * 0.8)(now); handGrip = grip } }]
     const [cu, cv] = SPOT.cheekR
     return [g(cu, cv, 760, 'eye:se', false), g(cu, cv, 240, 'shock', 'on'),
       g(cu + 0.37, cv + 0.02, 620, 'ouch', 'pull'), g(cu + 0.28, cv + 0.08, 240, 'ouch', 'pull'), g(cu + 0.4, cv, 240, 'ouch', 'pull'), g(cu + 0.32, cv + 0.04, 260, 'ouch', 'pull'),
       g(1.4, 0.2, 1000, 'dizzy', 'off'), ['angry', 120, 620]]
   }
-  const hairAct = () => [['pink', 70, 950], ['blue', 70, 850], ['blonde', 70, 950], ['rest', 70, 200]]
 
   function endAct() {
     act = null; fly.style.opacity = 0; hand.style.opacity = 0; lookAt = null
@@ -222,7 +221,7 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
   function startAct(name, now) {
     endAct()
     const a = ACTS[name]
-    act = a === 'fly' ? flyAct() : a === 'tug' ? tugAct() : a === 'hair' ? hairAct() : a
+    act = a === 'fly' ? flyAct() : a === 'tug' ? tugAct() : a
     actI = -1; actT = now; advance(now)
   }
 
@@ -265,8 +264,8 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
     pressed = false; brush = null; wrap.style.cursor = onHead ? 'grab' : ''
     pulls = pulls.filter(t => now - t < 14000)
     if (L < 0.03 && held < 380) {                         // a tap
-      if (z === 'hair') hairI = hairI + 1 >= HAIRS.length ? -1 : hairI + 1
-      else { const r = ZONES.tap[z]; if (r) { moodFace = r; moodUntil = now + 1100 } poke(downU, downV, 0, 0.5, 0.06) }
+      const r = ZONES.tap[z]; if (r) { moodFace = r; moodUntil = now + 1100 }
+      poke(downU, downV, 0, 0.5, 0.06)
       return
     }
     pulls.push(now)
@@ -332,15 +331,16 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
         let target
         if (lookAt) { const p = lookAt(); target = [p[0] - FACE_C[0], p[1] - EYE_V] }
         else if (now < scrollUntil) target = [0, 1]
-        else target = [pu - FACE_C[0], pv - EYE_V]
+        else if (near()) target = [pu - FACE_C[0], pv - EYE_V]
+        else target = [0, 0]
         setEye(Math.hypot(target[0], target[1]) < 0.12 ? 'rest' : ringFor(target[0], target[1]), 50)
         if (now > nextBlink) { blinkStep = 0; blinkT = now; setEye('half', 20); nextBlink = now + 2200 + Math.random() * 3400 }
       }
     }
     compose(now)
 
-    const tx = (pressed || handHeld ? (brush ? brush.px * 0.16 : 0) : awake ? (pu - 0.5) * 0.012 : 0) + wantLean[0] + Math.sin(now * 0.0009) * 0.0015
-    const ty = (pressed || handHeld ? (brush ? brush.py * 0.16 : 0) : awake ? (pv - EYE_V) * 0.008 : 0) + wantLean[1] + Math.sin(now * 0.0013) * 0.0022
+    const tx = (pressed || handHeld ? (brush ? brush.px * 0.16 : 0) : awake && near() ? (pu - 0.5) * 0.012 : 0) + wantLean[0] + Math.sin(now * 0.0009) * 0.0015
+    const ty = (pressed || handHeld ? (brush ? brush.py * 0.16 : 0) : awake && near() ? (pv - EYE_V) * 0.008 : 0) + wantLean[1] + Math.sin(now * 0.0013) * 0.0022
     lvX += ((tx - leanX) * 70 - lvX * 8) * dt; lvY += ((ty - leanY) * 70 - lvY * 8) * dt
     leanX += lvX * dt; leanY += lvY * dt
 

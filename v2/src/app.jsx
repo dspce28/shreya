@@ -219,9 +219,11 @@ function Hero() {
     <section id="top" ref={ref} className="hero" aria-labelledby="hero-name">
       <Wordmark />
 
-      <motion.figure className="portrait" style={on ? { y: drift, scale } : undefined} {...(on ? { initial: { opacity: 0, y: 40 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1.1, ease: EASE, delay: 0.3 } } : {})}>
-        <LivingPortrait />
-      </motion.figure>
+      <figure className="portrait">
+        <motion.div className="portrait-move" style={on ? { y: drift, scale } : undefined} {...(on ? { initial: { opacity: 0, y: 40 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1.1, ease: EASE, delay: 0.3 } } : {})}>
+          <LivingPortrait />
+        </motion.div>
+      </figure>
 
       <div className="hero-left">
         <motion.p className="hello" {...rise(0.2)}>Hello, I’m</motion.p>
