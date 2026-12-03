@@ -8,7 +8,7 @@
 const FACE = n => `/Asset/face/${n}.webp`
 const NAMES = ['rest', 'closed', 'half', 'right', 'up', 'upleft', 'downleft',
   'winkl', 'winkr', 'cross', 'dizzy', 'angry', 'grin', 'laugh', 'ouch', 'shock',
-  'scared', 'raised', 'deadpan', 'scrunch', 'shy', 'smug', 'hearts']
+  'scared', 'raised', 'deadpan', 'scrunch', 'shy', 'smug', 'hearts', 'tongue', 'cry']
 
 // sixteen gaze directions mapped onto the gaze pictures that exist
 const RING = ['e', 'ene', 'ne', 'nne', 'n', 'nnw', 'nw', 'wnw', 'w', 'wsw', 'sw', 'ssw', 's', 'sse', 'se', 'ese']
@@ -135,16 +135,16 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
     roll: [['eye:w', 70, 200], ['eye:wnw', 50, 55], ['eye:nw', 50, 55], ['eye:nnw', 50, 60], ['eye:n', 50, 140], ['eye:nne', 50, 60], ['eye:ne', 50, 55], ['eye:ene', 50, 55], ['eye:e', 50, 240], ['eye:rest', 90, 200], ['deadpan', 120, 700]],
     doze: [['half', 450, 700, { lean: [0.006, 0.006] }], ['closed', 320, 500, { lean: [0.012, 0.012] }], ['half', 200, 340], ['closed', 400, 1100, { lean: [0.02, 0.02] }], ['closed', 260, 3400, { lean: [0.03, 0.03], wake: 1 }], ['shock', 50, 650, { jolt: [0.5, 0.5, 0, -0.9, 0.3] }]],
     flirt: [['smug', 130, 520], ['winkr', 80, 420], ['hearts', 120, 900], ['shy', 160, 620]],
-    cheeky: [['winkl', 90, 340], ['smug', 110, 900], ['grin', 120, 620]],
+    cheeky: [['winkl', 90, 340], ['tongue', 110, 900], ['grin', 120, 620]],
     cross: [['cross', 140, 800], ['dizzy', 130, 700, { jolt: [SPOT.mouth[0], SPOT.mouth[1], 0, -0.25, 0.3] }], ['laugh', 90, 800]],
-    sad: [['raised', 140, 500], ['deadpan', 240, 1200], ['shy', 200, 520]],
+    sad: [['raised', 140, 500], ['cry', 240, 1500], ['shy', 200, 520]],
     wow: [['raised', 130, 900], ['grin', 140, 640]],
     fly: 'fly', tug: 'tug',
   }
   const ROTATION = ['shifty', 'fly', 'flirt', 'roll', 'tug', 'cross', 'doze', 'cheeky', 'wow', 'sad']
   const ZONES = {
     hover: { eyeL: 'winkl', eyeR: 'winkr', nose: 'cross', mouth: 'shy' },
-    tap: { brow: 'angry', eyeL: 'ouch', eyeR: 'ouch', nose: 'scrunch', mouth: 'laugh', cheek: 'grin', chin: 'grin' },
+    tap: { brow: 'angry', eyeL: 'ouch', eyeR: 'ouch', nose: 'scrunch', mouth: 'tongue', cheek: 'grin', chin: 'laugh' },
   }
   const zoneAt = (u, v) => {
     const a = (u - FACE_C[0]) / FACE_R[0], b = (v - FACE_C[1]) / FACE_R[1]
@@ -270,7 +270,7 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
     }
     pulls.push(now)
     const n = pulls.length
-    moodFace = n >= 8 ? 'ouch' : n >= 5 ? 'angry' : L > 0.22 ? 'dizzy' : L > 0.1 ? 'scrunch' : 'deadpan'
+    moodFace = n >= 8 ? 'cry' : n >= 5 ? 'angry' : L > 0.22 ? 'dizzy' : L > 0.1 ? 'scrunch' : 'deadpan'
     moodUntil = now + (n >= 5 ? 2600 : 700 + L * 2800)
   }
   on(window, 'pointerup', release); on(window, 'pointercancel', release)
