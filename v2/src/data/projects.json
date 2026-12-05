@@ -28,7 +28,8 @@
   "image": "/Asset/work/docketsync.webp",
   "width": 1440,
   "height": 900,
-  "mobile": "/Asset/work/docketsync-m.webp"
+  "mobile": "/Asset/work/docketsync-m.webp",
+  "url": "https://docketsync.logicubeit.com/"
  },
  {
   "type": "website",
@@ -81,7 +82,8 @@
   "image": "/Asset/work/divyank.webp",
   "width": 1440,
   "height": 900,
-  "mobile": "/Asset/work/divyank-m.webp"
+  "mobile": "/Asset/work/divyank-m.webp",
+  "url": "https://divyank.logicubeit.com/"
  },
  {
   "type": "website",
@@ -105,11 +107,12 @@
   "image": "/Asset/work/reel.webp",
   "width": 1440,
   "height": 900,
-  "mobile": "/Asset/work/reel-m.webp"
+  "mobile": "/Asset/work/reel-m.webp",
+  "url": "https://reel.logicubeit.com/"
  },
  {
   "type": "website",
-  "title": "Ad Video Intelligence",
+  "title": "AdSense AI",
   "subtitle": "AI for video ad creatives",
   "description": "AI performance intelligence for video ad creatives — understand why an ad will or won't work before spending on it.",
   "points": [
@@ -129,7 +132,8 @@
   "image": "/Asset/work/adsense.webp",
   "width": 1440,
   "height": 900,
-  "mobile": "/Asset/work/adsense-m.webp"
+  "mobile": "/Asset/work/adsense-m.webp",
+  "url": "https://adsense.logicubeit.com/"
  },
  {
   "type": "website",
@@ -153,7 +157,8 @@
   "media": null,
   "image": "/Asset/work/connect-real.webp",
   "width": 1440,
-  "height": 900
+  "height": 900,
+  "url": "https://connect.logicubeit.com/"
  },
  {
   "type": "image",
@@ -324,7 +329,7 @@
   "image": "/Asset/work/aadhiraat.webp",
   "width": 1440,
   "height": 900,
-  "url": "https://aadhi-raat-kappa.vercel.app/"
+  "url": "https://bhoot.logicubeit.com/"
  },
  {
   "type": "website",
@@ -398,7 +403,8 @@
   "media": null,
   "image": "/Asset/work/gesture.webp",
   "width": 1440,
-  "height": 900
+  "height": 900,
+  "url": "https://logicubeit.com/gesture.html"
  },
  {
   "type": "website",
@@ -448,7 +454,17 @@
   "image": "/Asset/work/jayesh.webp",
   "width": 1440,
   "height": 900,
-  "url": "https://jayesh-website.vercel.app/"
+  "url": "https://jayesh-website.vercel.app/",
+  "links": [
+   {
+    "label": "Classic site",
+    "url": "https://jayesh-website.vercel.app/"
+   },
+   {
+    "label": "“Jayesh Bhai” version",
+    "url": "https://jayesh-bhai.vercel.app/"
+   }
+  ]
  },
  {
   "type": "website",
@@ -497,7 +513,7 @@
   "image": "/Asset/work/cafe.webp",
   "width": 1440,
   "height": 900,
-  "url": "https://shreyas-kitchen.vercel.app/"
+  "url": "https://cafe.logicubeit.com/"
  },
  {
   "type": "website",

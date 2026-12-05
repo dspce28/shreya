@@ -354,7 +354,9 @@ export function WorkDialog({ item, onClose }) {
           <div className="dlg-side">
             {item.role && <><p className="dlg-label">{item.type === 'note' ? 'Year' : 'Role'}</p><p className="dlg-role">{item.role}</p></>}
             {item.tags?.length > 0 && <><p className="dlg-label">Built with</p><ul className="dlg-tags">{item.tags.map(t => <li key={t}>{t}</li>)}</ul></>}
-            {item.url && <a className="cta sm" href={item.url} target="_blank" rel="noopener noreferrer">{item.type === 'website' ? 'Visit website' : 'Open original'} <ArrowUpRight size={15} aria-hidden="true" /></a>}
+            {item.links?.length
+              ? <div className="dlg-links">{item.links.map(l => <a key={l.url} className="cta sm" href={l.url} target="_blank" rel="noopener noreferrer">{l.label} <ArrowUpRight size={15} aria-hidden="true" /></a>)}</div>
+              : item.url && <a className="cta sm" href={item.url} target="_blank" rel="noopener noreferrer">{item.type === 'website' ? 'Visit website' : 'Open original'} <ArrowUpRight size={15} aria-hidden="true" /></a>}
           </div>
         </div>
       </motion.div>

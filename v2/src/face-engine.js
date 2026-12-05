@@ -21,7 +21,8 @@ const SPOT = { nose: [0.485, 0.406], brow: [0.479, 0.2875], cheekR: [0.61, 0.437
 const NEAR = 0.15   // eyes follow only while the pointer is within 15% of the picture's edge
 
 export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = '[data-face-hearts]' }) {
-  const OVER = 1.7, N = 72, M = N + 1, SPAN = OVER / N, ORIGIN = 0.5 - OVER / 2
+  const LITE = matchMedia('(max-width: 760px), (pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4
+  const OVER = 1.7, N = LITE ? 44 : 72, M = N + 1, SPAN = OVER / N, ORIGIN = 0.5 - OVER / 2
   const WOBBLE = 2.3 * 2 * Math.PI, REACH = 0.085 / SPAN, C = REACH * WOBBLE, GAMMA = 2 * 0.14 * WOBBLE, NU = 0.2 * C
 
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true })
@@ -73,7 +74,7 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
       const dx = rest[k * 2] + ux[k] - u, dy = rest[k * 2 + 1] + uy[k] - v, w = Math.exp(-(dx * dx + dy * dy) / (radius * radius))
       if (w > 0.02) list.push([k, w, ux[k], uy[k]])
     }
-    brush = { u, v, list, px: 0, py: 0 }
+    brush = { u, v, list, px: 0, py: 0 }; calm = false
   }
   // never let the sheet fold: keep every row and column in order with a minimum gap
   const GAP = SPAN * 0.34, lineA = new Float32Array(M), lineB = new Float32Array(M), lineP = new Float32Array(M)
@@ -92,7 +93,7 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
     }
   }
 
-  const H = 1 / 240; let simLeft = 0
+  const H = 1 / 240; let simLeft = 0, calm = true
   function step(dt) {
     const c2 = C * C, wo2 = WOBBLE * WOBBLE
     for (let j = 1; j < N; j++) for (let i = 1; i < N; i++) {
@@ -110,6 +111,7 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
     for (let k = 0; k < count; k++) { ux[k] += vx[k] * dt; uy[k] += vy[k] * dt }
   }
   function poke(u, v, dx, dy, radius = 0.09) {
+    calm = false
     for (let k = 0; k < count; k++) {
       const ax = rest[k * 2] - u, ay = rest[k * 2 + 1] - v, w = Math.exp(-(ax * ax + ay * ay) / (radius * radius))
       vx[k] += dx * w; vy[k] += dy * w
@@ -345,6 +347,7 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
     leanX += lvX * dt; leanY += lvY * dt
 
     simLeft += dt
+    if (calm && !brush) { simLeft = 0 } else {
     let steps = 0
     while (simLeft >= H && steps < 9) { step(H); simLeft -= H; steps++ }
     if (steps === 9) simLeft = 0
@@ -362,6 +365,11 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
       dyn[o++] = shd
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, dynBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, dyn)
+    // at rest? zero it exactly and stop simulating until something pokes the sheet
+    let e = 0
+    for (let k = 0; k < count; k++) e = Math.max(e, Math.abs(ux[k]) + Math.abs(uy[k]) + Math.abs(vx[k]) * 0.02 + Math.abs(vy[k]) * 0.02)
+    if (!brush && e < 0.00025) { ux.fill(0); uy.fill(0); vx.fill(0); vy.fill(0); dyn.fill(0); for (let k = 2; k < dyn.length; k += 3) dyn[k] = 1; gl.bufferSubData(gl.ARRAY_BUFFER, 0, dyn); calm = true }
+    }
     gl.clear(gl.COLOR_BUFFER_BIT)
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[faceA] || tex.rest)
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[faceB] || tex.rest)
@@ -371,7 +379,13 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
     canvas.dataset.frame = faceB
   }
 
+  const idle = () => new Promise(r => {
+    const go = () => ('requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 2500 }) : setTimeout(r, 300))
+    document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true })
+  })
   ;(async () => {
+    await idle()
+    if (dead) return
     const base = await load('rest')
     if (!base || dead) return
     upload('rest', base); hitMap(base)
@@ -382,7 +396,8 @@ export function startFace({ wrap, canvas, fly, hand, fallback, heartsSelector = 
     ready = true; tStart = performance.now(); raf = requestAnimationFrame(frame)
     const names = NAMES.filter(n => !['rest', 'closed', 'half'].includes(n))
     let i = 0
-    await Promise.all(Array.from({ length: 6 }, async () => { while (i < names.length && !dead) await take(names[i++]) }))
+    await idle()
+    await Promise.all(Array.from({ length: 2 }, async () => { while (i < names.length && !dead) await take(names[i++]) }))
   })()
 
   return function destroy() {

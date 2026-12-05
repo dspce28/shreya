@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useSpring, useTransform, useMotionValue } from 'framer-motion'
+import { motion, useScroll, useSpring, useTransform, useMotionValue, useMotionValueEvent } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, Menu, Play, X, Pause, Sparkles, MapPin, Mail, Instagram, Phone, Send } from 'lucide-react'
 import { EASE, MotionContext, useMotionOn, useMotionState } from './shared.js'
 import { WorkSection } from './work.jsx'
@@ -299,29 +299,29 @@ const SERVICES = [
 ]
 const CONTACT = { email: 'dsp.ce28@gmail.com', instagram: 'shreya.unstoppable', phone: '+91 96010 50241', whatsapp: '919601050241' }
 
-/** Character-by-character scroll reveal (opacity 0.2 → 1); plain text when Motion is off. */
+/** Character-by-character scroll reveal (opacity 0.2 → 1); plain text when Motion is off.
+ *  One scroll value drives a CSS variable; every character works out its own opacity in CSS,
+ *  so scrolling costs no React work and no per-character animation objects. */
 function AnimatedText({ text, className }) {
   const on = useMotionOn()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.35'] })
+  useMotionValueEvent(scrollYProgress, 'change', v => ref.current?.style.setProperty('--p', v.toFixed(4)))
+  useEffect(() => { ref.current?.style.setProperty('--p', scrollYProgress.get().toFixed(4)) }, [on, scrollYProgress])
   if (!on) return <p ref={ref} className={className}>{text}</p>
   const words = text.split(' '), total = text.length
   let pos = 0
   return (
-    <p ref={ref} className={className}>
+    <p ref={ref} className={className + ' atext'} style={{ '--w': (8 / total).toFixed(4) }}>
       <span className="sr-only">{text}</span>
       {words.map((w, wi) => {
         const chars = (w + (wi < words.length - 1 ? ' ' : '')).split('')
-        const el = <span key={wi} className="aw" aria-hidden="true">{chars.map((c, ci) => { const st = (pos + ci) / total; return <Char key={ci} c={c} p={scrollYProgress} range={[st, Math.min(1, st + 8 / total)]} /> })}</span>
+        const el = <span key={wi} className="aw" aria-hidden="true">{chars.map((c, ci) => <span key={ci} className="ac" style={{ '--s': ((pos + ci) / total).toFixed(4) }}>{c}</span>)}</span>
         pos += chars.length
         return el
       })}
     </p>
   )
-}
-function Char({ c, p, range }) {
-  const opacity = useTransform(p, range, [0.2, 1])
-  return <span className="ac"><span className="ac-ghost">{c}</span><motion.span className="ac-live" style={{ opacity }}>{c}</motion.span></span>
 }
 
 function Contact() {
