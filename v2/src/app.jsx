@@ -231,7 +231,7 @@ function Hero() {
 
       <div className="hero-left">
         <motion.p className="hello" {...rise(0.2)}>Hello, I’m</motion.p>
-        <motion.h1 id="hero-name" className="hero-name" {...rise(0.3)}>
+        <motion.h1 id="hero-name" className="hero-name" {...(on ? { initial: { y: 24, filter: 'blur(6px)' }, animate: { y: 0, filter: 'blur(0px)' }, transition: { duration: 0.8, ease: EASE, delay: 0.1 } } : {})}>
           <span>{OWNER.first}</span>
           <span>{OWNER.last}<b className="dot">.</b></span>
         </motion.h1>
