@@ -34,7 +34,7 @@ def link(p, private_label):
     return f'<span class="lnk off">{private_label}</span>'
 
 def img(p):
-    return (V2 / p['image'].lstrip('/')).as_uri()
+    return (ROOT / 'img' / (pathlib.Path(p['image']).stem + '.jpg')).as_uri()
 
 def product(p, i, private):
     pts = ''.join(f'<li>{e(x)}</li>' for x in p.get('points', []))
@@ -138,7 +138,7 @@ SP_CSS = ''':root { --sans: 'Plus Jakarta Sans', sans-serif; --serif: 'Instrumen
 def sp_cover(np, no):
     return f'''<section class="cover" style="position:relative">
  <div class="cv-top"><span>Products &amp; Projects</span><span>Profile 2026</span></div>
- <img class="cv-face" src="{(V2/'Asset/face/rest.webp').as_uri()}" alt="">
+ <img class="cv-face" src="{(ROOT/'img/face.jpg').as_uri()}" alt="">
  <div><p class="cv-name">Shreya<br>Patel<em>.</em></p>
   <p class="cv-role">AI Developer · Prompt Engineer · IT Solutions Leader</p>
   <p class="cv-lead">I build AI products and digital platforms that remove real, repetitive work — for advocates, doctors, retailers, creators and growing businesses.</p></div>
