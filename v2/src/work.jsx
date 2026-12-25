@@ -7,9 +7,11 @@ import projects from './data/projects.json'
 import brands from './data/brands.json'
 
 /* Small data arrays — edit these to retarget the section. */
-const FEATURED = ['DocketSync', 'MedSlay', 'Divyank']
-const PAGE = 9
-const CATEGORIES = ['All', ...Array.from(new Set(projects.map(p => p.category)))]
+const PRODUCT_CAT = 'AI Products'
+const PRODUCTS = projects.filter(p => p.category === PRODUCT_CAT)
+const OTHERS = projects.filter(p => p.category !== PRODUCT_CAT)
+const PAGE = 6
+const CATEGORIES = ['All', ...Array.from(new Set(OTHERS.map(p => p.category)))]
 
 export function typeLabel(p) {
   if (p.live) return 'Live product'
@@ -88,24 +90,22 @@ function WorkCard({ p, index, onOpen }) {
 /* ------------------------------------------------------------------ */
 export function WorkSection({ Reveal, Heading }) {
   const on = useMotionOn()
-  const [all, setAll] = useState(false)
   const [cat, setCat] = useState('All')
   const [q, setQ] = useState('')
   const [shown, setShown] = useState(PAGE)
   const [open, setOpen] = useState(null)
   const returnFocus = useRef(null)
 
-  const featured = useMemo(() => FEATURED.map(t => projects.find(p => p.title === t)).filter(Boolean), [])
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
-    return projects.filter(p =>
+    return OTHERS.filter(p =>
       (cat === 'All' || p.category === cat) &&
       (!s || [p.title, p.subtitle, p.description, p.category, ...(p.tags || [])].join(' ').toLowerCase().includes(s))
     )
   }, [cat, q])
   useEffect(() => setShown(PAGE), [cat, q])
 
-  const list = all ? filtered.slice(0, shown) : featured
+  const list = filtered.slice(0, shown)
   const openItem = useCallback((p, el) => { returnFocus.current = el; setOpen(p) }, [])
   const close = useCallback(() => { setOpen(null); requestAnimationFrame(() => returnFocus.current?.focus()) }, [])
   useEffect(() => {
@@ -124,16 +124,31 @@ export function WorkSection({ Reveal, Heading }) {
           <Heading id="work-h" pre="WORK THAT" accent="moves." />
         </Reveal>
         <Reveal delay={0.1} className="sec-head-side">
-          <p className="sec-lead">AI products in production, client prototypes, automations and websites — each one built around a real workflow.</p>
-          <button type="button" className="pill-btn" aria-expanded={all} aria-controls="work-grid" onClick={() => setAll(a => !a)}>
-            {all ? 'Featured only' : `All work (${projects.length})`} <ArrowUpRight size={15} aria-hidden="true" />
-          </button>
+          <p className="sec-lead">My own AI products first, then the client projects, prototypes, experiences and websites — each one built around a real workflow.</p>
+          <div className="work-jump">
+            <a className="pill-btn" href="#products">Products ({PRODUCTS.length})</a>
+            <a className="pill-btn ghost" href="#projects">Projects ({OTHERS.length})</a>
+          </div>
         </Reveal>
       </div>
 
-      {all && (
+      <div id="products" className="wpart" role="region" aria-labelledby="products-h">
+        <Reveal className="wpart-head">
+          <h3 id="products-h"><span className="wpart-n">A</span> Products</h3>
+          <p>AI tools I designed, built and run myself — open each one to try it live.</p>
+        </Reveal>
+        <ul className="wgrid">
+          {PRODUCTS.map((p, i) => <WorkCard key={p.title} p={p} index={i} onOpen={openItem} />)}
+        </ul>
+      </div>
+
+      <div id="projects" className="wpart" role="region" aria-labelledby="projects-h">
+        <Reveal className="wpart-head">
+          <h3 id="projects-h"><span className="wpart-n">B</span> Projects</h3>
+          <p>Client AI prototypes, interactive experiences, websites and design work.</p>
+        </Reveal>
         <div className="work-tools">
-          <div className="filters" role="tablist" aria-label="Filter by category">
+          <div className="filters" role="tablist" aria-label="Filter projects by category">
             {CATEGORIES.map(c => (
               <button key={c} type="button" role="tab" aria-selected={cat === c} className={cat === c ? 'on' : ''} onClick={() => setCat(c)}>
                 {c}
@@ -143,26 +158,26 @@ export function WorkSection({ Reveal, Heading }) {
           </div>
           <label className="search">
             <Search size={16} aria-hidden="true" />
-            <span className="sr-only">Search work</span>
+            <span className="sr-only">Search projects</span>
             <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search title or category" />
           </label>
         </div>
-      )}
 
-      <p className="sr-only" aria-live="polite">{all ? `${filtered.length} projects shown` : ''}</p>
+        <p className="sr-only" aria-live="polite">{filtered.length} projects shown</p>
 
-      <ul id="work-grid" className={'wgrid' + (all ? ' is-all' : '')}>
-        <AnimatePresence mode="popLayout" initial={false}>
-          {list.map((p, i) => <WorkCard key={p.title} p={p} index={i} onOpen={openItem} />)}
-        </AnimatePresence>
-      </ul>
+        <ul id="work-grid" className="wgrid">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {list.map((p, i) => <WorkCard key={p.title} p={p} index={i} onOpen={openItem} />)}
+          </AnimatePresence>
+        </ul>
 
-      {all && filtered.length === 0 && <p className="empty">Nothing matches “{q}”. Try another word or category.</p>}
-      {all && shown < filtered.length && (
-        <div className="more-row">
-          <button type="button" className="pill-btn" onClick={() => setShown(s => s + PAGE)}>Show more ({filtered.length - shown} left)</button>
-        </div>
-      )}
+        {filtered.length === 0 && <p className="empty">Nothing matches “{q}”. Try another word or category.</p>}
+        {shown < filtered.length && (
+          <div className="more-row">
+            <button type="button" className="pill-btn" onClick={() => setShown(s => s + PAGE)}>Show more ({filtered.length - shown} left)</button>
+          </div>
+        )}
+      </div>
 
       <ToolsRail />
 

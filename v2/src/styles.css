@@ -222,6 +222,14 @@ section { position: relative; }
    Work archive
    ================================================================ */
 .work { padding: 120px var(--pad) 80px; }
+.work-jump { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill-btn.ghost { background: transparent; }
+.wpart { scroll-margin-top: 90px; }
+.wpart + .wpart { margin-top: 88px; }
+.wpart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 22px; margin-bottom: 28px; }
+.wpart-head h3 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -0.01em; text-transform: uppercase; font-stretch: 62%; display: flex; align-items: baseline; gap: 14px; }
+.wpart-n { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.16em; color: var(--peach); }
+.wpart-head p { color: var(--muted); max-width: 420px; }
 .work-tools { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 28px; }
 .filters { display: flex; gap: 4px; flex-wrap: wrap; }
 .filters button { position: relative; min-height: 44px; padding: 0 14px; font-size: 14px; color: var(--muted); transition: color 0.25s; }
